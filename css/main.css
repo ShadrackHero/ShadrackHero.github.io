@@ -1,13 +1,19 @@
+
 /* ==========================================
-   PORTFOLIO — MASTER STYLESHEET
+   SHADRECK NGOMANE
+   PORTFOLIO MASTER STYLESHEET
 ========================================== */
 
-/* Foundation */
+/* Temporary legacy foundation */
+@import url("./legacy.css");
+
+/* Design system */
 @import url("./base/variables.css");
 @import url("./base/reset.css");
 @import url("./base/typography.css");
+@import url("./base/layout.css");
 
-/* Reusable components */
+/* Reusable UI components */
 @import url("./components/navigation.css");
 @import url("./components/buttons.css");
 @import url("./components/cards.css");
@@ -23,9 +29,7 @@
 @import url("./sections/education.css");
 @import url("./sections/certifications.css");
 @import url("./sections/contact.css");
+@import url("./components/animations.css");
 
-/* Temporary migration stylesheet */
-@import url("./legacy.css");
-
-/* Responsive overrides */
+/* Responsive and accessibility rules */
 @import url("./responsive.css");

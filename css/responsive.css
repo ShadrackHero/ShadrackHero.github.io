@@ -1,0 +1,79 @@
+
+/* ==========================================
+   GLOBAL RESPONSIVE SAFEGUARDS
+========================================== */
+
+@media (max-width: 768px) {
+    .hero-actions,
+    .card-links,
+    .footer-links {
+        flex-wrap: wrap;
+    }
+
+    .project-toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .contact-panel {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-actions .button {
+        width: 100%;
+    }
+
+    .contact-lines {
+        overflow-wrap: anywhere;
+    }
+
+    .project-grid,
+    .certifications-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Respect user accessibility preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+/* Print-friendly professional information */
+
+@media print {
+    .site-header,
+    .theme-toggle,
+    .menu-toggle,
+    .hero-actions,
+    .project-toolbar,
+    .site-footer,
+    footer {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    .project-card,
+    .experience-item,
+    .certification-card {
+        break-inside: avoid;
+        box-shadow: none;
+    }
+}

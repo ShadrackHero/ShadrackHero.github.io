@@ -18,6 +18,35 @@
 
 <body>
   <header class="site-header">
+
+    <div class="project-search-bar">
+
+      <div class="search-field">
+
+        <label for="project-search">
+          Search the project library
+        </label>
+
+        <div class="search-input-wrapper">
+
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-4-4"></path>
+          </svg>
+
+          <input type="search" id="project-search" placeholder="Search projects, technologies or methods..."
+            autocomplete="off" spellcheck="false">
+
+        </div>
+
+      </div>
+
+      <button type="button" class="button button-outline" id="reset-filters">
+        Reset filters
+      </button>
+
+    </div>
     <div class="container nav">
       <a class="brand" href="#home" aria-label="Shadreck Ngomane, home">
         <span class="brand-mark">SN</span><span class="brand-name">SHADRECK NGOMANE</span>
@@ -44,25 +73,25 @@
         <span class="eyebrow">Data · Engineering · Applied Mathematics</span>
         <h1>Turning raw data into <span class="highlight">reliable insights.</span></h1>
         <p class="hero-copy">I build data solutions using Python, SQL, PostgreSQL,
-  Power BI and statistical modelling. My work combines
-  data engineering, machine learning, quantitative research,
-  data quality validation and visualisation to transform
-  complex data into reliable, decision-ready insights.</p>
+          Power BI and statistical modelling. My work combines
+          data engineering, machine learning, quantitative research,
+          data quality validation and visualisation to transform
+          complex data into reliable, decision-ready insights.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#projects">
             Explore my projects <span aria-hidden="true">↘</span>
           </a>
-          <a class="button button-secondary" href="assets/documents/cv/Shadreck-Ngomane-CV.pdf"" target="_blank" rel="noreferrer">
+          <a class="button button-secondary" href="assets/documents/cv/Shadreck-Ngomane-CV.pdf"" target=" _blank"
+            rel="noreferrer">
             View CV <span aria-hidden="true">↗</span>
           </a>
           <a class="button button-secondary" href="https://github.com/ShadrackHero" target="_blank" rel="noreferrer">
             View GitHub <span aria-hidden="true">↗</span>
           </a>
-          <a class="button button-secondary"
-  href="https://medium.com/@shadrackherot"
-  target="_blank" rel="noopener noreferrer">
-  Read my research <span aria-hidden="true">↗</span>
-</a>
+          <a class="button button-secondary" href="https://medium.com/@shadrackherot" target="_blank"
+            rel="noopener noreferrer">
+            Read my research <span aria-hidden="true">↗</span>
+          </a>
         </div>
         <div class="hero-meta">
           <span>
@@ -87,8 +116,10 @@
             <button class="filter-btn" type="button" data-filter="All" aria-pressed="true">All projects</button>
             <button class="filter-btn" type="button" data-filter="Analytics" aria-pressed="false">Analytics</button>
             <button class="filter-btn" type="button" data-filter="Research" aria-pressed="false">Research</button>
-            <button class="filter-btn" type="button" data-filter="Data Engineering" aria-pressed="false">Data engineering</button>
-            <button class="filter-btn" type="button" data-filter="Full-Stack Development" aria-pressed="false"> Full-stack development </button>
+            <button class="filter-btn" type="button" data-filter="Data Engineering" aria-pressed="false">Data
+              engineering</button>
+            <button class="filter-btn" type="button" data-filter="Full-Stack Development" aria-pressed="false">
+              Full-stack development </button>
           </div>
           <span class="project-count" id="project-count" aria-live="polite"></span>
         </div>
@@ -130,17 +161,17 @@
           </article>
 
           <article class="capability">
-  <span class="cap-icon" aria-hidden="true">∑</span>
-  <h3>Statistics, mathematics & modelling</h3>
-  <p>
-    Statistical inference, hypothesis testing, regression
-    analysis, time-series modelling, sensitivity analysis,
-    mathematical modelling and deterministic compartmental
-    models. I apply quantitative methods to investigate
-    real-world problems, evaluate assumptions and communicate
-    evidence-based findings.
-  </p>
-</article>
+            <span class="cap-icon" aria-hidden="true">∑</span>
+            <h3>Statistics, mathematics & modelling</h3>
+            <p>
+              Statistical inference, hypothesis testing, regression
+              analysis, time-series modelling, sensitivity analysis,
+              mathematical modelling and deterministic compartmental
+              models. I apply quantitative methods to investigate
+              real-world problems, evaluate assumptions and communicate
+              evidence-based findings.
+            </p>
+          </article>
 
           <article class="capability">
             <span class="cap-icon" aria-hidden="true">⚙</span>
@@ -289,8 +320,8 @@
               the NEMISA Digital Skills Platform.
             </p>
 
-            <a href="assets/documents/certifications/ibm-artificial-intelligence.pdf" target="_blank" rel="noopener noreferrer"
-              class="certification-link">
+            <a href="assets/documents/certifications/ibm-artificial-intelligence.pdf" target="_blank"
+              rel="noopener noreferrer" class="certification-link">
               View Credential &rarr;
             </a>
 
@@ -321,8 +352,8 @@
               information.
             </p>
 
-            <a href="assets/documents/certifications/hp-cybersecurity-awareness.pdf" target="_blank" rel="noopener noreferrer"
-              class="certification-link">
+            <a href="assets/documents/certifications/hp-cybersecurity-awareness.pdf" target="_blank"
+              rel="noopener noreferrer" class="certification-link">
               View Credential &rarr;
             </a>
 
@@ -514,36 +545,32 @@
             <p>South African. Open to junior data engineering, data analytics and related work.</p>
             <div class="contact-lines">
 
-  <a href="mailto:shadrackherot@gmail.com">
-    shadrackherot@gmail.com
-  </a>
+              <a href="mailto:shadrackherot@gmail.com">
+                shadrackherot@gmail.com
+              </a>
 
-  <a href="assets/documents/cv/Shadreck-Ngomane-CV.pdf""
-    target="_blank" rel="noopener noreferrer">
-    View CV
-  </a>
+              <a href="assets/documents/cv/Shadreck-Ngomane-CV.pdf""
+    target=" _blank" rel="noopener noreferrer">
+                View CV
+              </a>
 
-  <a href="https://www.linkedin.com/in/shadreck-ngomane"
-    target="_blank" rel="noopener noreferrer">
-    LinkedIn
-  </a>
+              <a href="https://www.linkedin.com/in/shadreck-ngomane" target="_blank" rel="noopener noreferrer">
+                LinkedIn
+              </a>
 
-  <a href="https://github.com/ShadrackHero"
-    target="_blank" rel="noopener noreferrer">
-    GitHub
-  </a>
+              <a href="https://github.com/ShadrackHero" target="_blank" rel="noopener noreferrer">
+                GitHub
+              </a>
 
-  <a href="https://www.kaggle.com/shadreckherongomane"
-    target="_blank" rel="noopener noreferrer">
-    Kaggle
-  </a>
+              <a href="https://www.kaggle.com/shadreckherongomane" target="_blank" rel="noopener noreferrer">
+                Kaggle
+              </a>
 
-  <a href="https://medium.com/@shadrackherot"
-    target="_blank" rel="noopener noreferrer">
-    Medium
-  </a>
+              <a href="https://medium.com/@shadrackherot" target="_blank" rel="noopener noreferrer">
+                Medium
+              </a>
 
-</div>
+            </div>
           </div>
           <a class="button" href="mailto:shadrackherot@gmail.com">Get in touch <span aria-hidden="true">↗</span></a>
         </div>
@@ -552,41 +579,37 @@
   </main>
 
   <footer>
-  <div class="container footer-inner">
+    <div class="container footer-inner">
 
-    <span>
-      © <span id="year"></span> Shadreck Ngomane · Johannesburg
-    </span>
+      <span>
+        © <span id="year"></span> Shadreck Ngomane · Johannesburg
+      </span>
 
-    <div class="footer-links">
+      <div class="footer-links">
 
-      <a href="https://github.com/ShadrackHero"
-        target="_blank" rel="noopener noreferrer">
-        GitHub
-      </a>
+        <a href="https://github.com/ShadrackHero" target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
 
-      <a href="https://www.linkedin.com/in/shadreck-ngomane"
-        target="_blank" rel="noopener noreferrer">
-        LinkedIn
-      </a>
+        <a href="https://www.linkedin.com/in/shadreck-ngomane" target="_blank" rel="noopener noreferrer">
+          LinkedIn
+        </a>
 
-      <a href="https://www.kaggle.com/shadreckherongomane"
-        target="_blank" rel="noopener noreferrer">
-        Kaggle
-      </a>
+        <a href="https://www.kaggle.com/shadreckherongomane" target="_blank" rel="noopener noreferrer">
+          Kaggle
+        </a>
 
-      <a href="https://medium.com/@shadrackherot"
-        target="_blank" rel="noopener noreferrer">
-        Medium
-      </a>
+        <a href="https://medium.com/@shadrackherot" target="_blank" rel="noopener noreferrer">
+          Medium
+        </a>
 
-      <a href="#home">Back to top ↑</a>
+        <a href="#home">Back to top ↑</a>
 
+      </div>
     </div>
-  </div>
-</footer>
+  </footer>
 
-  <script src="js/main.js" defer></script>
+  <script type="module" src="js/main.js"></script>
 </body>
 
 </html>
