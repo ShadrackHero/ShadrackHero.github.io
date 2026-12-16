@@ -5,7 +5,8 @@
 ========================================== */
 
 /* Temporary legacy foundation */
-
+@import url("./sections/project-library.css");
+@import url("./sections/case-study.css");
 @import url("./legacy.css");
 
 /* Design system */

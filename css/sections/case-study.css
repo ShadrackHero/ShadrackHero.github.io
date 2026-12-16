@@ -1,0 +1,578 @@
+
+/* ==========================================
+   TECHNICAL CASE STUDY DESIGN SYSTEM
+========================================== */
+
+.case-hero {
+    padding-block: clamp(48px, 7vw, 96px);
+
+    background:
+        radial-gradient(
+            ellipse at top right,
+            var(--accent-soft),
+            transparent 60%
+        );
+}
+
+.case-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.case-project-id {
+    color: var(--teal);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.case-hero h1 {
+    margin: 20px 0 12px;
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 1.05;
+    letter-spacing: -0.06em;
+    overflow-wrap: anywhere;
+}
+
+.case-subtitle {
+    max-width: 950px;
+    color: var(--accent);
+    font-family: var(--font-heading);
+    font-size: clamp(1.4rem, 3vw, 2.3rem);
+    line-height: 1.3;
+    font-weight: 600;
+}
+
+.case-description {
+    max-width: 850px;
+    color: var(--muted);
+    font-size: 1.08rem;
+    line-height: 1.85;
+}
+
+.case-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+/* ==========================================
+   PROJECT COVER
+========================================== */
+
+.case-cover {
+    margin: 40px 0 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    background: var(--surface);
+}
+
+.case-cover img {
+    width: 100%;
+    max-height: 680px;
+    object-fit: contain;
+    background: var(--surface-soft);
+}
+
+.case-cover figcaption {
+    padding: 14px 20px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+/* ==========================================
+   PROJECT METRICS
+========================================== */
+
+.case-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 30px;
+}
+
+.case-metric {
+    padding: clamp(18px, 3vw, 30px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+}
+
+.case-metric strong {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--accent);
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+}
+
+.case-metric span {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+/* ==========================================
+   CASE STUDY CONTENT LAYOUT
+========================================== */
+
+.case-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(190px, 0.65fr)
+        minmax(0, 2.35fr);
+
+    align-items: start;
+    gap: clamp(32px, 6vw, 80px);
+
+    padding-block: 64px;
+}
+
+.case-content {
+    min-width: 0;
+}
+
+.case-section {
+    padding-bottom: 48px;
+    margin-bottom: 48px;
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 110px;
+}
+
+.case-section:last-child {
+    margin-bottom: 0;
+    border-bottom: 0;
+}
+
+.case-section h2 {
+    margin: 12px 0 24px;
+    font-size: clamp(1.7rem, 3vw, 2.5rem);
+}
+
+.case-section h3 {
+    margin-top: 26px;
+    margin-bottom: 14px;
+}
+
+.case-section p {
+    color: var(--muted);
+    line-height: 1.85;
+}
+
+.case-muted {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.case-objective {
+    margin: 28px 0;
+    padding: 24px;
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+}
+
+.case-objective h3 {
+    margin-top: 0;
+}
+
+.case-objective p {
+    margin-bottom: 0;
+}
+
+/* ==========================================
+   STICKY TABLE OF CONTENTS
+========================================== */
+
+.case-sidebar {
+    position: sticky;
+    top: calc(var(--header-height) + 30px);
+
+    padding: 22px;
+
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+
+    background: var(--surface);
+}
+
+.case-sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.case-sidebar-label {
+    margin-bottom: 14px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+}
+
+.case-sidebar nav a {
+    padding: 9px 12px;
+    border-left: 2px solid transparent;
+    border-radius: 0 6px 6px 0;
+    color: var(--muted);
+    font-size: 0.84rem;
+    transition: background var(--transition-fast);
+}
+
+.case-sidebar nav a:hover,
+.case-sidebar nav a.active {
+    color: var(--text);
+    border-left-color: var(--accent);
+    background: var(--accent-soft);
+}
+
+.case-sidebar-info {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+}
+
+.case-sidebar-info span {
+    display: block;
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+
+.case-sidebar-info strong {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.88rem;
+}
+
+/* ==========================================
+   CONTENT LISTS
+========================================== */
+
+.case-list {
+    padding-left: 22px;
+    margin: 16px 0;
+}
+
+.case-list li {
+    margin-bottom: 12px;
+    padding-left: 5px;
+    line-height: 1.75;
+}
+
+.case-list li::marker {
+    color: var(--accent);
+}
+
+/* ==========================================
+   TECHNICAL ARCHITECTURE FLOW
+========================================== */
+
+.architecture-flow {
+    list-style: none;
+    margin: 28px 0;
+    padding: 0;
+}
+
+.architecture-stage {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 16px;
+
+    align-items: start;
+
+    padding-bottom: 30px;
+}
+
+.architecture-stage:not(:last-child)::after {
+    content: "";
+
+    position: absolute;
+
+    left: 22px;
+    top: 46px;
+    bottom: 0;
+
+    width: 2px;
+
+    background: linear-gradient(
+        var(--accent),
+        var(--teal)
+    );
+}
+
+.architecture-index {
+    display: grid;
+    place-items: center;
+
+    width: 46px;
+    height: 46px;
+
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+
+    background: var(--accent-soft);
+    color: var(--text);
+
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+}
+
+.architecture-node {
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+}
+
+.architecture-node h3 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+}
+
+.architecture-node p {
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+/* ==========================================
+   METHODOLOGY TIMELINE
+========================================== */
+
+.methodology-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.methodology-list li {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.methodology-list li:last-child {
+    border-bottom: 0;
+}
+
+.methodology-list li > span {
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+}
+
+.methodology-list li p {
+    margin: 0;
+    color: var(--text);
+}
+
+/* ==========================================
+   PROJECT VISUALISATION GALLERY
+========================================== */
+
+.case-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.gallery-item {
+    margin: 0;
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--surface);
+}
+
+.gallery-trigger {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: var(--surface-soft);
+    color: var(--text);
+    overflow: hidden;
+}
+
+.gallery-trigger img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: contain;
+    transition: transform var(--transition-slow);
+}
+
+.gallery-trigger:not(:disabled):hover img {
+    transform: scale(1.035);
+}
+
+.gallery-expand {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+
+    display: grid;
+    place-items: center;
+
+    width: 36px;
+    height: 36px;
+
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+
+    background: var(--surface);
+    color: var(--text);
+}
+
+.gallery-trigger:disabled .gallery-expand {
+    display: none;
+}
+
+.gallery-unavailable {
+    display: grid;
+    place-items: center;
+    min-height: 160px;
+    padding: 20px;
+    color: var(--muted);
+}
+
+.gallery-item figcaption {
+    padding: 16px;
+    color: var(--muted);
+    font-size: 0.82rem;
+}
+
+/* ==========================================
+   IMAGE PREVIEW DIALOG
+========================================== */
+
+.gallery-dialog {
+    width: min(1100px, calc(100% - 32px));
+    max-height: 90vh;
+    padding: 20px;
+
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+
+    background: var(--surface);
+    color: var(--text);
+}
+
+.gallery-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(6px);
+}
+
+.gallery-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.gallery-close {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface-soft);
+    color: var(--text);
+    font-size: 1.5rem;
+}
+
+.gallery-dialog img {
+    width: 100%;
+    max-height: 65vh;
+    object-fit: contain;
+}
+
+.gallery-dialog-caption {
+    margin: 16px 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* ==========================================
+   RESPONSIVE CASE STUDY
+========================================== */
+
+@media (max-width: 1000px) {
+
+    .case-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+    }
+
+    .case-sidebar {
+        position: static;
+    }
+
+    .case-sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .case-sidebar-label {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 680px) {
+
+    .case-metrics {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .case-gallery-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .case-sidebar nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .case-actions .button {
+        width: 100%;
+    }
+
+    .case-layout {
+        padding-block: 32px;
+    }
+
+    .case-section {
+        padding-bottom: 32px;
+        margin-bottom: 32px;
+    }
+
+    .architecture-stage {
+        grid-template-columns: 36px minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .architecture-index {
+        width: 36px;
+        height: 36px;
+    }
+
+    .architecture-stage:not(:last-child)::after {
+        left: 17px;
+        top: 36px;
+    }
+
+    .architecture-node {
+        padding: 16px;
+    }
+}

@@ -2,15 +2,13 @@
 /* ==========================================
    SHADRECK NGOMANE
    PROFESSIONAL PORTFOLIO PLATFORM
+
+   Phase 8 — Application Entry Point
 ========================================== */
 
+// Data layer
+
 import { projects } from "../data/projects.js";
-import {
-    initHomepage
-} from "./features/homepage.js";
-import {
-    initAdvancedProjectLibrary
-} from "./features/project-library.js";
 
 import {
     validateProjects
@@ -19,6 +17,9 @@ import {
 import {
     getPortfolioStatistics
 } from "./services/portfolio-service.js";
+
+
+// Shared components
 
 import {
     initTheme
@@ -32,31 +33,90 @@ import {
     initFooter
 } from "./components/footer.js";
 
+
+// Application features
+
 import {
     initProjectLibrary
 } from "./features/project-filter.js";
 
 import {
+    initHomepage
+} from "./features/homepage.js";
+
+import {
+    initAdvancedProjectLibrary
+} from "./features/project-library.js";
+
+import {
+    initCaseStudy
+} from "./features/case-study.js";
+
+import {
     initAnimations
 } from "./features/animations.js";
 
+
+/* ==========================================
+   MODULE REGISTRY
+========================================== */
+
 const modules = [
 
-    ["Theme", initTheme],
+    {
+        name: "Theme",
+        initialize: initTheme,
+        requiresData: false
+    },
 
-    ["Navigation", initNavigation],
+    {
+        name: "Navigation",
+        initialize: initNavigation,
+        requiresData: false
+    },
 
-    ["Footer", initFooter],
+    {
+        name: "Footer",
+        initialize: initFooter,
+        requiresData: false
+    },
 
-    ["Project library", initProjectLibrary],
+    {
+        name: "Project library",
+        initialize: initProjectLibrary,
+        requiresData: true
+    },
 
-    ["Homepage", initHomepage],
+    {
+        name: "Homepage",
+        initialize: initHomepage,
+        requiresData: true
+    },
 
-    ["Advanced project library", initAdvancedProjectLibrary],
+    {
+        name: "Advanced project library",
+        initialize: initAdvancedProjectLibrary,
+        requiresData: true
+    },
 
-    ["Animations", initAnimations]
+    {
+        name: "Case study",
+        initialize: initCaseStudy,
+        requiresData: true
+    },
+
+    {
+        name: "Animations",
+        initialize: initAnimations,
+        requiresData: false
+    }
 
 ];
+
+
+/* ==========================================
+   ENVIRONMENT DETECTION
+========================================== */
 
 function isDevelopment() {
 
@@ -65,24 +125,19 @@ function isDevelopment() {
         "127.0.0.1",
         "[::1]"
     ].includes(window.location.hostname);
+
 }
+
+
+/* ==========================================
+   DATA QUALITY VALIDATION
+========================================== */
 
 function validateData() {
 
     const result = validateProjects(projects);
 
-    if (!result.valid) {
-
-        console.group("[Portfolio] Data validation errors");
-
-        result.errors.forEach(error =>
-            console.error(error)
-        );
-
-        console.groupEnd();
-    }
-
-    if (isDevelopment()) {
+    if (isDevelopment() || !result.valid) {
 
         console.groupCollapsed(
             "[Portfolio] Data quality report"
@@ -100,15 +155,30 @@ function validateData() {
             `Documentation warnings: ${result.warnings.length}`
         );
 
-        result.warnings.forEach(warning =>
-            console.info(warning)
-        );
+        result.errors.forEach(error => {
+
+            console.error(error);
+
+        });
+
+        result.warnings.forEach(warning => {
+
+            console.info(warning);
+
+        });
 
         console.groupEnd();
+
     }
 
     return result.valid;
+
 }
+
+
+/* ==========================================
+   APPLICATION INITIALIZATION
+========================================== */
 
 function initializeApplication() {
 
@@ -116,60 +186,122 @@ function initializeApplication() {
 
     const dataValid = validateData();
 
+    const results = [];
+
     let successfulModules = 0;
 
-    modules.forEach(([name, initialize]) => {
+    let failedModules = 0;
 
-        if (
-            !dataValid &&
-            [
-                "Project library",
-                "Homepage",
-                "Advanced project library"
-            ].includes(name)
-        ) {
+    let skippedModules = 0;
 
-            const grid = document.querySelector(
-                "#project-grid, #library-grid"
-            );
 
-            if (grid) {
+    for (const module of modules) {
 
-                grid.textContent =
-                    "The project library is temporarily unavailable.";
-            }
+        const moduleStart = performance.now();
 
-            return;
-        } {
 
-            const grid =
-                document.querySelector("#project-grid");
+        // Skip data-dependent modules only
+        // when catalogue validation fails.
 
-            if (grid) {
+        if (module.requiresData && !dataValid) {
 
-                grid.textContent =
-                    "The project library is temporarily unavailable.";
-            }
+            skippedModules++;
 
-            return;
+            results.push({
+
+                module: module.name,
+
+                status: "SKIPPED",
+
+                duration: "0 ms"
+
+            });
+
+            continue;
+
         }
+
 
         try {
 
-            initialize();
+            // Execute the module.
+
+            module.initialize();
 
             successfulModules++;
 
+            results.push({
+
+                module: module.name,
+
+                status: "OK",
+
+                duration:
+                    `${(performance.now() - moduleStart).toFixed(2)} ms`
+
+            });
+
         } catch (error) {
 
+            failedModules++;
+
+            results.push({
+
+                module: module.name,
+
+                status: "FAILED",
+
+                duration:
+                    `${(performance.now() - moduleStart).toFixed(2)} ms`
+
+            });
+
             console.error(
-                `[Portfolio] ${name} initialization failed.`,
+
+                `[Portfolio] ${module.name} initialization failed.`,
+
                 error
+
             );
+
         }
-    });
+
+    }
+
+
+    /* Data validation fallback */
+
+    if (!dataValid) {
+
+        document.querySelectorAll(
+
+            "#project-grid, " +
+            "#library-grid, " +
+            "#case-study-root, " +
+            "#featured-project-grid"
+
+        ).forEach(container => {
+
+            container.textContent =
+                "Project content is temporarily unavailable.";
+
+        });
+
+    }
+
+
+    /* Development diagnostics */
 
     if (isDevelopment()) {
+
+        console.groupCollapsed(
+            "[Portfolio] Module initialization report"
+        );
+
+        console.table(results);
+
+        console.groupEnd();
+
 
         console.groupCollapsed(
             "[Portfolio] Portfolio intelligence"
@@ -180,27 +312,57 @@ function initializeApplication() {
         );
 
         console.groupEnd();
+
     }
+
+
+    /* Final application report */
 
     const duration = (
         performance.now() - startTime
     ).toFixed(2);
 
+
     console.info(
+
         `[Portfolio] ${successfulModules}/${modules.length} ` +
         `modules initialized in ${duration} ms.`
+
     );
+
+
+    if (failedModules || skippedModules) {
+
+        console.warn(
+
+            `[Portfolio] Failed: ${failedModules} | ` +
+            `Skipped: ${skippedModules}`
+
+        );
+
+    }
+
 }
+
+
+/* ==========================================
+   APPLICATION BOOTSTRAP
+========================================== */
 
 if (document.readyState === "loading") {
 
     document.addEventListener(
+
         "DOMContentLoaded",
+
         initializeApplication,
+
         { once: true }
+
     );
 
 } else {
 
     initializeApplication();
+
 }
