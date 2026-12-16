@@ -9,7 +9,9 @@
 // Data layer
 
 import { projects } from "../data/projects.js";
-
+import {
+    initResearchHub
+} from "./features/research-hub.js";
 import {
     validateProjects
 } from "./utils/validators.js";
@@ -61,6 +63,7 @@ import {
    MODULE REGISTRY
 ========================================== */
 
+
 const modules = [
 
     {
@@ -106,13 +109,18 @@ const modules = [
     },
 
     {
+        name: "Research hub",
+        initialize: initResearchHub,
+        requiresData: true
+    },
+
+    {
         name: "Animations",
         initialize: initAnimations,
         requiresData: false
     }
 
 ];
-
 
 /* ==========================================
    ENVIRONMENT DETECTION

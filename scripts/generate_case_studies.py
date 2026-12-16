@@ -105,7 +105,7 @@ TEMPLATE = """<!doctype html>
                 <a href="../projects.html"
                    class="active">Projects</a>
 
-                <a href="../../index.html#research">
+                <a href="../research.html">
                     Research
                 </a>
 

@@ -1,0 +1,546 @@
+
+/* ==========================================
+   RESEARCH HUB DESIGN SYSTEM
+========================================== */
+
+.research-hero {
+    padding-block: clamp(48px, 7vw, 96px);
+
+    background:
+        radial-gradient(
+            ellipse at top right,
+            var(--accent-soft),
+            transparent 65%
+        );
+}
+
+.research-hero-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.8fr)
+        minmax(0, 1fr);
+
+    align-items: center;
+    gap: clamp(24px, 5vw, 64px);
+}
+
+.research-hero h1 {
+    margin: 24px 0;
+
+    font-size: clamp(2.8rem, 5.5vw, 5.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.065em;
+}
+
+.research-hero h1 .highlight {
+    display: block;
+}
+
+.research-intro {
+    max-width: 750px;
+    color: var(--muted);
+    font-size: 1.08rem;
+    line-height: 1.85;
+}
+
+
+/* ==========================================
+   MATHEMATICAL VISUAL PANEL
+========================================== */
+
+.research-equation-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    min-width: 0;
+    min-height: 320px;
+    padding: 28px;
+
+    background-image:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+
+    background-size: 32px 32px;
+    background-color: var(--surface);
+
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+}
+
+.equation-symbol {
+    padding-block: 20px;
+
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: clamp(5rem, 10vw, 9rem);
+    line-height: 1;
+
+    color: var(--accent);
+}
+
+.research-reference {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+}
+
+.research-principles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+
+    color: var(--teal);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+}
+
+
+/* ==========================================
+   RESEARCH PHILOSOPHY
+========================================== */
+
+.research-philosophy-panel {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.5fr);
+
+    align-items: center;
+    gap: 32px;
+
+    padding: clamp(24px, 5vw, 48px);
+
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-lg);
+
+    background: var(--surface);
+}
+
+.research-philosophy-panel h2,
+.research-philosophy-panel p {
+    margin-bottom: 0;
+}
+
+.research-philosophy-panel p {
+    color: var(--muted);
+    line-height: 1.85;
+}
+
+
+/* ==========================================
+   RESEARCH INTEREST CARDS
+========================================== */
+
+.research-interests-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.research-interest-card {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    padding: clamp(20px, 3vw, 30px);
+
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+
+    background: var(--surface);
+
+    transition:
+        transform var(--transition-normal),
+        border-color var(--transition-normal),
+        box-shadow var(--transition-normal);
+}
+
+.research-interest-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-md);
+}
+
+.research-interest-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.research-symbol {
+    display: grid;
+    place-items: center;
+
+    width: 48px;
+    height: 48px;
+
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+
+    background: var(--accent-soft);
+    color: var(--accent);
+
+    font-family: Georgia, serif;
+    font-size: 1.8rem;
+}
+
+.research-interest-card h3 {
+    font-size: 1.2rem;
+}
+
+.research-interest-card p {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.research-related-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    margin-top: auto;
+    padding-top: 18px;
+
+    border-top: 1px solid var(--line);
+}
+
+.research-related-links a {
+    color: var(--teal);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.research-related-links a:hover {
+    color: var(--accent);
+}
+
+
+/* ==========================================
+   PUBLICATION DISCOVERY
+========================================== */
+
+.research-filter-panel {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 2fr)
+        minmax(0, 1fr)
+        auto;
+
+    align-items: end;
+    gap: 16px;
+
+    padding: 24px;
+
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+
+    background: var(--surface);
+}
+
+.research-search-field {
+    min-width: 0;
+}
+
+.research-search-field label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.research-count {
+    margin: 24px 0;
+}
+
+.research-publications-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+}
+
+.research-publication-card {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 0.9fr)
+        minmax(0, 1.6fr);
+
+    min-width: 0;
+
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+
+    background: var(--surface);
+    overflow: hidden;
+
+    transition:
+        border-color var(--transition-normal),
+        box-shadow var(--transition-normal);
+}
+
+.research-publication-card:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-md);
+}
+
+.research-publication-media {
+    min-height: 260px;
+
+    background:
+        radial-gradient(
+            circle at center,
+            var(--accent-soft),
+            var(--surface-soft)
+        );
+}
+
+.research-publication-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.research-publication-media.image-unavailable {
+    display: grid;
+    place-items: center;
+}
+
+.research-publication-media.image-unavailable::after {
+    content: "Research preview unavailable";
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.research-publication-content {
+    min-width: 0;
+    padding: clamp(24px, 4vw, 36px);
+}
+
+.research-publication-content h3 {
+    font-size: clamp(1.3rem, 3vw, 1.9rem);
+    line-height: 1.25;
+}
+
+.research-publication-content p {
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+.research-author {
+    font-weight: 600;
+}
+
+.research-publication-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-top: 24px;
+}
+
+.citation-feedback {
+    margin: 12px 0 0;
+    overflow-wrap: anywhere;
+}
+
+.citation-feedback:empty {
+    display: none;
+}
+
+.research-disclaimer {
+    margin-top: 24px;
+
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+
+/* ==========================================
+   ONGOING RESEARCH
+========================================== */
+
+.ongoing-research-card {
+    padding: clamp(24px, 5vw, 48px);
+
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+
+    background: var(--surface);
+}
+
+.ongoing-research-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.ongoing-research-card > h3 {
+    font-size: clamp(1.7rem, 4vw, 2.8rem);
+}
+
+.ongoing-research-card p {
+    color: var(--muted);
+}
+
+.research-question {
+    margin: 30px 0;
+    padding: 24px;
+
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius-md);
+
+    background: var(--surface-soft);
+}
+
+.research-question h4 {
+    margin-bottom: 12px;
+}
+
+.research-question p {
+    margin-bottom: 0;
+}
+
+
+/* ==========================================
+   RESEARCH ROADMAP
+========================================== */
+
+.research-roadmap {
+    list-style: none;
+    margin: 24px 0;
+    padding: 0;
+}
+
+.research-roadmap li {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+
+    padding-bottom: 24px;
+}
+
+.research-roadmap li:not(:last-child)::after {
+    content: "";
+
+    position: absolute;
+
+    left: 20px;
+    top: 42px;
+    bottom: 0;
+
+    width: 1px;
+    background: var(--line);
+}
+
+.roadmap-index {
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+
+    background: var(--accent-soft);
+    color: var(--text);
+
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+}
+
+.roadmap-content {
+    padding: 18px;
+
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+
+    background: var(--bg);
+}
+
+.roadmap-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.roadmap-content p {
+    margin-bottom: 0;
+    font-size: 0.85rem;
+}
+
+
+/* ==========================================
+   RESPONSIVE RESEARCH HUB
+========================================== */
+
+@media (max-width: 1000px) {
+
+    .research-hero-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .research-equation-panel {
+        min-height: 260px;
+        max-width: 620px;
+    }
+
+    .research-interests-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .research-publication-card {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .research-publication-media {
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+    }
+
+}
+
+@media (max-width: 680px) {
+
+    .research-philosophy-panel,
+    .research-interests-grid,
+    .research-filter-panel {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .research-publication-actions .button {
+        width: 100%;
+    }
+
+    .research-roadmap li {
+        gap: 12px;
+    }
+
+    .research-hero h1 {
+        font-size: clamp(2.5rem, 10vw, 3.5rem);
+    }
+
+    .roadmap-content {
+        padding: 14px;
+    }
+
+}
