@@ -1,0 +1,91 @@
+/* ==========================================
+   SHADRECK NGOMANE — DESIGN SYSTEM
+   Global design tokens
+========================================== */
+
+:root {
+    color-scheme: light;
+
+    /* Brand */
+    --brand-gold: #c98a0a;
+    --brand-teal: #0f766e;
+    --brand-black: #06070a;
+
+    /* Light theme */
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-soft: #eaeef4;
+    --text: #06070a;
+    --muted: #526078;
+    --line: #dce2eb;
+    --navy: #06070a;
+
+    --accent: var(--brand-gold);
+    --accent-soft: #fff2d5;
+    --teal: var(--brand-teal);
+
+    /* Typography */
+    --font-heading: "Bricolage Grotesque", sans-serif;
+    --font-body: "IBM Plex Sans", system-ui, sans-serif;
+    --font-mono: "Cascadia Code", Consolas, monospace;
+
+    /* Layout */
+    --container-width: 1280px;
+    --header-height: 76px;
+
+    /* Spacing */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 48px;
+    --space-3xl: 64px;
+    --space-4xl: 96px;
+
+    /* Border radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-full: 999px;
+    --radius: 20px;
+
+    /* Elevation */
+    --shadow-sm: 0 4px 12px rgba(12, 19, 34, 0.05);
+    --shadow-md: 0 12px 32px rgba(12, 19, 34, 0.08);
+    --shadow: 0 18px 45px rgba(12, 19, 34, 0.09);
+
+    /* Motion */
+    --transition-fast: 150ms ease;
+    --transition-normal: 250ms ease;
+    --transition-slow: 450ms ease;
+
+    /* Layer management */
+    --z-header: 100;
+    --z-dropdown: 200;
+    --z-overlay: 300;
+    --z-modal: 400;
+}
+
+/* Dark theme */
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg: #000000;
+    --surface: #101010;
+    --surface-soft: #1a1a1a;
+    --text: #f5f5f5;
+    --muted: #a3a3a3;
+    --line: #292929;
+    --navy: #f5f5f5;
+
+    --accent: #f0b73a;
+    --accent-soft: #29200c;
+    --teal: #4fd1c5;
+
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.35);
+    --shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
+}
