@@ -1,0 +1,17 @@
+
+{
+    "name": "shadreck-ngomane-portfolio",
+    "version": "2.0.0",
+    "private": true,
+    "description": "Professional Data Engineering, Analytics and Applied Mathematics Research Platform",
+    "type": "module",
+    "author": "Shadreck Ngomane",
+    "scripts": {
+        "test": "npm run test:data && npm run test:cases && npm run test:research",
+        "test:data": "node tests/validate-data.mjs",
+        "test:cases": "node tests/validate-case-studies.mjs",
+        "test:research": "node tests/validate-research.mjs",
+        "generate:cases": "python scripts/generate_case_studies.py",
+        "dev": "python -m http.server 5500 --bind 127.0.0.1"
+    }
+}
