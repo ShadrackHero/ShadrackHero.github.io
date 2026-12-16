@@ -21,7 +21,7 @@ const projects = [
             "Statistical Inference"
         ],
         image:
-            "sa-economic-recovery.png",
+            "assets/images/sa-economic-recovery.png",
         repo:
             "https://github.com/ShadrackHero/sa-economic-recovery",
         article:
@@ -44,7 +44,7 @@ const projects = [
             "Statistical Inference"
         ],
         image:
-            "student-performance-cover.png",
+            "assets/images/projects/student-performance-cover.png",
         repo: "",
         demo: "",
         kaggle:
