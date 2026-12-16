@@ -4,22 +4,27 @@
 ========================================== */
 
 import {
-    projects
-} from "../../data/projects.js";
+    getAllProjects,
+    queryProjects
+} from "../services/project-service.js";
 
 import {
     renderProjectGrid
 } from "../components/project-card.js";
 
-import {
-    searchProjects
-} from "./project-search.js";
-
 export function initProjectLibrary() {
-    const grid = document.querySelector("#project-grid");
-    const count = document.querySelector("#project-count");
-    const searchInput = document.querySelector("#project-search");
-    const resetButton = document.querySelector("#reset-filters");
+
+    const grid =
+        document.querySelector("#project-grid");
+
+    const count =
+        document.querySelector("#project-count");
+
+    const searchInput =
+        document.querySelector("#project-search");
+
+    const resetButton =
+        document.querySelector("#reset-filters");
 
     const filterButtons = [
         ...document.querySelectorAll(".filter-btn")
@@ -27,60 +32,67 @@ export function initProjectLibrary() {
 
     if (!grid) return;
 
+    const totalProjects = getAllProjects().length;
+
     const state = {
         category: "All",
-        query: ""
+        technology: "All",
+        domain: "All",
+        query: "",
+        featuredOnly: false
     };
 
-    function getVisibleProjects() {
-        const categorized = projects.filter(project =>
-            state.category === "All" ||
-            project.category === state.category
-        );
+    function render() {
 
-        return searchProjects(categorized, state.query);
-    }
+        const results = queryProjects(state);
 
-    function updateFilters() {
+        renderProjectGrid(grid, results);
+
+        if (count) {
+
+            count.textContent =
+                `${results.length} of ${totalProjects} projects`;
+        }
+
         filterButtons.forEach(button => {
+
             button.setAttribute(
                 "aria-pressed",
-                String(button.dataset.filter === state.category)
+
+                String(
+                    button.dataset.filter === state.category
+                )
             );
         });
     }
 
-    function render() {
-        const visibleProjects = getVisibleProjects();
-
-        renderProjectGrid(grid, visibleProjects);
-
-        if (count) {
-            count.textContent =
-                `${visibleProjects.length} of ${projects.length} projects`;
-        }
-
-        updateFilters();
-    }
-
-    // Category filtering.
     filterButtons.forEach(button => {
+
         button.addEventListener("click", () => {
-            state.category = button.dataset.filter || "All";
+
+            state.category =
+                button.dataset.filter || "All";
+
             render();
         });
     });
 
-    // Search filtering.
     searchInput?.addEventListener("input", event => {
+
         state.query = event.target.value;
+
         render();
     });
 
-    // Reset all filters.
     resetButton?.addEventListener("click", () => {
-        state.category = "All";
-        state.query = "";
+
+        Object.assign(state, {
+            category: "All",
+            technology: "All",
+            domain: "All",
+            query: "",
+            featuredOnly: false
+        });
 
         if (searchInput) {
             searchInput.value = "";
