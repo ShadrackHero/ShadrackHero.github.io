@@ -5,23 +5,34 @@
 ========================================== */
 
 /* Temporary legacy foundation */
+
 @import url("./legacy.css");
 
 /* Design system */
+
 @import url("./base/variables.css");
 @import url("./base/reset.css");
 @import url("./base/typography.css");
 @import url("./base/layout.css");
 
-/* Reusable UI components */
+/* Reusable components */
+
 @import url("./components/navigation.css");
 @import url("./components/buttons.css");
 @import url("./components/cards.css");
 @import url("./components/badges.css");
 @import url("./components/footer.css");
 
-/* Page sections */
+@import url("./components/profile-card.css");
+@import url("./components/statistics.css");
+
+/* Homepage and page sections */
+
 @import url("./sections/hero.css");
+@import url("./sections/featured.css");
+@import url("./sections/publications.css");
+@import url("./sections/ecosystem.css");
+
 @import url("./sections/projects.css");
 @import url("./sections/capabilities.css");
 @import url("./sections/about.css");
@@ -29,7 +40,11 @@
 @import url("./sections/education.css");
 @import url("./sections/certifications.css");
 @import url("./sections/contact.css");
+
+/* Motion */
+
 @import url("./components/animations.css");
 
-/* Responsive and accessibility rules */
+/* Responsive safeguards */
+
 @import url("./responsive.css");

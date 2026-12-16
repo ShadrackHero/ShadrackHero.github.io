@@ -4,9 +4,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>
+    Shadreck Ngomane | Data Engineering, Analytics & Research
+  </title>
+
   <meta name="description"
-    content="Shadreck Ngomane's data analytics, data engineering and applied mathematics portfolio.">
-  <title>SHADRECK NGOMANE | Data & Analytics Portfolio</title>
+    content="Explore Shadreck Ngomane's professional portfolio in data engineering, data analytics, applied mathematics, statistical modelling and quantitative research.">
+
+  <meta name="author" content="Shadreck Ngomane">
+
+  <meta name="theme-color" content="#06070a">
+
+  <link rel="canonical" href="https://shadrackhero.github.io/">
+
+  <meta property="og:type" content="website">
+
+  <meta property="og:title" content="Shadreck Ngomane | Data, Engineering & Research">
+
+  <meta property="og:description"
+    content="A professional portfolio exploring data engineering, analytical intelligence and applied mathematical research.">
+  <meta property="og:url" content="https://shadrackhero.github.io/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -16,47 +33,30 @@
   <link rel="stylesheet" href="css/main.css">
 </head>
 
-<body>
+<body data-page="home">
   <header class="site-header">
 
-    <div class="project-search-bar">
-
-      <div class="search-field">
-
-        <label for="project-search">
-          Search the project library
-        </label>
-
-        <div class="search-input-wrapper">
-
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"></circle>
-            <path d="m20 20-4-4"></path>
-          </svg>
-
-          <input type="search" id="project-search" placeholder="Search projects, technologies or methods..."
-            autocomplete="off" spellcheck="false">
-
-        </div>
-
-      </div>
-
-      <button type="button" class="button button-outline" id="reset-filters">
-        Reset filters
-      </button>
-
-    </div>
     <div class="container nav">
       <a class="brand" href="#home" aria-label="Shadreck Ngomane, home">
         <span class="brand-mark">SN</span><span class="brand-name">SHADRECK NGOMANE</span>
       </a>
+
       <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+
+        <a href="#featured-work">Work</a>
+
         <a href="#projects">Projects</a>
-        <a href="#capabilities">Capabilities</a>
+
+        <a href="#research">Research</a>
+
+        <a href="#ecosystem">Toolkit</a>
+
         <a href="#about">About</a>
+
         <a href="#experience">Experience</a>
+
         <a href="#contact">Contact</a>
+
       </nav>
       <div class="nav-actions">
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme"
@@ -68,41 +68,271 @@
   </header>
 
   <main id="home">
-    <section class="hero">
-      <div class="container">
-        <span class="eyebrow">Data · Engineering · Applied Mathematics</span>
-        <h1>Turning raw data into <span class="highlight">reliable insights.</span></h1>
-        <p class="hero-copy">I build data solutions using Python, SQL, PostgreSQL,
-          Power BI and statistical modelling. My work combines
-          data engineering, machine learning, quantitative research,
-          data quality validation and visualisation to transform
-          complex data into reliable, decision-ready insights.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#projects">
-            Explore my projects <span aria-hidden="true">↘</span>
-          </a>
-          <a class="button button-secondary" href="assets/documents/cv/Shadreck-Ngomane-CV.pdf"" target=" _blank"
-            rel="noreferrer">
-            View CV <span aria-hidden="true">↗</span>
-          </a>
-          <a class="button button-secondary" href="https://github.com/ShadrackHero" target="_blank" rel="noreferrer">
-            View GitHub <span aria-hidden="true">↗</span>
-          </a>
-          <a class="button button-secondary" href="https://medium.com/@shadrackherot" target="_blank"
-            rel="noopener noreferrer">
-            Read my research <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-        <div class="hero-meta">
-          <span>
-            <span aria-hidden="true">⌖</span>
-            South Africa · Open to remote and hybrid opportunities
+
+    <!-- ==========================================
+     PREMIUM HERO SECTION
+========================================== -->
+
+    <section class="hero" aria-labelledby="hero-title">
+
+      <div class="container hero-layout">
+
+        <div class="hero-content">
+
+          <span class="hero-kicker">
+            Data Engineering / Analytics / Research
           </span>
-          <span><span aria-hidden="true">▣</span> SQL · Python · Power BI</span>
-          <span><span aria-hidden="true">✳</span> Open to data opportunities</span>
+
+          <h1 id="hero-title">
+
+            Engineering data.
+
+            <span class="highlight">
+              Understanding complexity.
+            </span>
+
+          </h1>
+
+          <p class="hero-copy">
+
+            I am Shadreck Ngomane, a data professional
+            with a background in Applied Mathematics
+            and Mathematical Statistics.
+
+            I build reproducible data solutions,
+            investigate complex problems and translate
+            quantitative evidence into meaningful
+            analytical outcomes.
+
+          </p>
+
+          <div class="hero-actions">
+
+            <a class="button button-primary button-lg" href="#featured-work">
+              Explore my work
+              <span aria-hidden="true">↗</span>
+            </a>
+
+            <a class="button button-secondary button-lg" href="assets/documents/cv/Shadreck-Ngomane-CV.pdf" data-cv-link
+              download>
+              Download CV
+              <span aria-hidden="true">↓</span>
+            </a>
+
+            <a class="button button-outline" href="#research">
+              Research & publications
+            </a>
+
+          </div>
+
+          <div class="hero-meta">
+
+            <span>
+              <span aria-hidden="true">●</span>
+              South Africa
+            </span>
+
+            <span>Data Analytics</span>
+
+            <span>Data Engineering</span>
+
+            <span>Applied Mathematics</span>
+
+          </div>
+
+          <a href="#intelligence" class="hero-scroll-note">
+            SCROLL TO EXPLORE
+          </a>
+
         </div>
+
+        <div class="hero-profile" id="hero-profile"></div>
+
       </div>
+
     </section>
+
+
+    <!-- ==========================================
+     PORTFOLIO INTELLIGENCE
+========================================== -->
+
+    <section class="section" id="intelligence" aria-labelledby="intelligence-title">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <div>
+
+            <span class="section-index">01 / OVERVIEW</span>
+
+            <span class="eyebrow">
+              Portfolio intelligence
+            </span>
+
+            <h2 id="intelligence-title">
+              A quantitative view of my work.
+            </h2>
+
+          </div>
+
+          <p>
+            A dynamically generated overview of my
+            documented projects, research, technical
+            ecosystem and professional development.
+          </p>
+
+        </div>
+
+        <div class="statistics-grid" id="portfolio-statistics"></div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ==========================================
+     FEATURED PROJECTS
+========================================== -->
+
+    <section class="section featured-section" id="featured-work" aria-labelledby="featured-title">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <div>
+
+            <span class="section-index">
+              02 / SELECTED WORK
+            </span>
+
+            <span class="eyebrow">
+              Featured projects
+            </span>
+
+            <h2 id="featured-title">
+              Research meets engineering.
+            </h2>
+
+          </div>
+
+          <p>
+            Selected projects demonstrating statistical
+            reasoning, cloud analytics and reproducible
+            data engineering.
+          </p>
+
+        </div>
+
+        <div class="featured-project-grid" id="featured-project-grid"></div>
+
+        <div class="section-action">
+
+          <a href="#projects" class="button button-outline">
+            Explore the complete project library ↗
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ==========================================
+     RESEARCH AND PUBLICATIONS
+========================================== -->
+
+    <section class="section" id="research" aria-labelledby="research-title">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <div>
+
+            <span class="section-index">
+              03 / RESEARCH
+            </span>
+
+            <span class="eyebrow">
+              Research & publications
+            </span>
+
+            <h2 id="research-title">
+              Beyond descriptive analytics.
+            </h2>
+
+          </div>
+
+          <p>
+            Exploring real-world questions through
+            statistical inference, mathematical reasoning
+            and reproducible quantitative research.
+          </p>
+
+        </div>
+
+        <div class="publications-grid" id="homepage-publications"></div>
+
+        <div class="section-action">
+
+          <a class="button button-outline" href="https://medium.com/@shadrackherot" target="_blank"
+            rel="noopener noreferrer">
+            Explore my research on Medium ↗
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ==========================================
+     TECHNOLOGY ECOSYSTEM
+========================================== -->
+
+    <section class="section" id="ecosystem" aria-labelledby="ecosystem-title">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <div>
+
+            <span class="section-index">
+              04 / TECHNOLOGY
+            </span>
+
+            <span class="eyebrow">
+              Technical ecosystem
+            </span>
+
+            <h2 id="ecosystem-title">
+              Tools backed by practical work.
+            </h2>
+
+          </div>
+
+          <p>
+            Explore the technologies and quantitative
+            methods behind my projects. Select a
+            technology to discover related work.
+          </p>
+
+        </div>
+
+        <div class="technology-ecosystem" id="technology-ecosystem"></div>
+
+      </div>
+
+    </section>
+
+
+    
 
     <section class="section" id="projects">
       <div class="container">
@@ -110,6 +340,34 @@
           <div><span class="eyebrow">The project library</span>
             <h2>More than a dashboard.</h2>
           </div>
+        </div>
+        <div class="project-search-bar">
+
+          <div class="search-field">
+
+            <label for="project-search">
+              Search the project library
+            </label>
+
+            <div class="search-input-wrapper">
+
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-4-4"></path>
+              </svg>
+
+              <input type="search" id="project-search" placeholder="Search projects, technologies or methods..."
+                autocomplete="off" spellcheck="false">
+
+            </div>
+
+          </div>
+
+          <button type="button" class="button button-outline" id="reset-filters">
+            Reset filters
+          </button>
+
         </div>
         <div class="project-toolbar">
           <div class="filters" id="project-filters" aria-label="Filter projects">
@@ -270,14 +528,12 @@
               </li>
             </ul>
 
-            </ul><a class="text-link" href="https://www.linkedin.com/in/shadreck-ngomane" target="_blank"
+            <a class="text-link" href="https://www.linkedin.com/in/shadreck-ngomane" target="_blank"
               rel="noreferrer">Connect on LinkedIn ↗</a>
           </div>
         </div>
       </div>
     </section>
-
-
 
     <!-- ==========================================
      LICENSES & CERTIFICATIONS
@@ -549,8 +805,8 @@
                 shadrackherot@gmail.com
               </a>
 
-              <a href="assets/documents/cv/Shadreck-Ngomane-CV.pdf""
-    target=" _blank" rel="noopener noreferrer">
+              <a href="assets/documents/cv/Shadreck-Ngomane-CV.pdf"
+    target="_blank" rel="noopener noreferrer">
                 View CV
               </a>
 

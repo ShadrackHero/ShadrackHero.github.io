@@ -61,7 +61,7 @@ export function initNavigation() {
     });
 
     // Match the CSS navigation breakpoint.
-    const desktop = window.matchMedia("(min-width: 1101px)");
+    const desktop = window.matchMedia("(min-width: 1241px)");
 
     desktop.addEventListener("change", event => {
         if (event.matches) {
