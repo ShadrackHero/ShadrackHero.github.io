@@ -8,6 +8,9 @@ import { projects } from "../data/projects.js";
 import {
     initHomepage
 } from "./features/homepage.js";
+import {
+    initAdvancedProjectLibrary
+} from "./features/project-library.js";
 
 import {
     validateProjects
@@ -48,6 +51,8 @@ const modules = [
     ["Project library", initProjectLibrary],
 
     ["Homepage", initHomepage],
+
+    ["Advanced project library", initAdvancedProjectLibrary],
 
     ["Animations", initAnimations]
 
@@ -117,8 +122,25 @@ function initializeApplication() {
 
         if (
             !dataValid &&
-            ["Project library", "Homepage"].includes(name)
+            [
+                "Project library",
+                "Homepage",
+                "Advanced project library"
+            ].includes(name)
         ) {
+
+            const grid = document.querySelector(
+                "#project-grid, #library-grid"
+            );
+
+            if (grid) {
+
+                grid.textContent =
+                    "The project library is temporarily unavailable.";
+            }
+
+            return;
+        } {
 
             const grid =
                 document.querySelector("#project-grid");

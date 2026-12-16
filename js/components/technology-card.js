@@ -12,7 +12,8 @@ import {
 } from "../services/project-service.js";
 
 import {
-    escapeHtml
+    escapeHtml,
+    assetUrl
 } from "../utils/helpers.js";
 
 export function renderTechnologyEcosystem(container) {
@@ -37,9 +38,13 @@ export function renderTechnologyEcosystem(container) {
 
                 <div class="technology-group-heading">
 
-                    <h3>${escapeHtml(category)}</h3>
+                    <h3>
+                        ${escapeHtml(category)}
+                    </h3>
 
-                    <span>${tools.length} registered</span>
+                    <span>
+                        ${tools.length} registered
+                    </span>
 
                 </div>
 
@@ -50,27 +55,57 @@ export function renderTechnologyEcosystem(container) {
                         const count =
                             getProjectsByTechnology(tool.name).length;
 
+                        const content = `
+
+                            <span class="technology-name">
+                                ${escapeHtml(tool.name)}
+                            </span>
+
+                            <span class="technology-count">
+
+                                ${count === 0
+                                    ? "Toolkit"
+                                    : `${count} project${count === 1 ? "" : "s"}`
+                                }
+
+                            </span>
+
+                        `;
+
+                        if (count === 0) {
+
+                            return `
+
+                                <div class="technology-item technology-static">
+
+                                    ${content}
+
+                                </div>
+
+                            `;
+                        }
+
+                        const url = new URL(
+                            assetUrl("pages/projects.html")
+                        );
+
+                        url.searchParams.set(
+                            "technology",
+                            tool.name
+                        );
+
                         return `
 
-                            <button
-                                type="button"
+                            <a
                                 class="technology-item"
-                                data-technology="${escapeHtml(tool.name)}"
-                                ${count === 0 ? "disabled" : ""}
+                                href="${escapeHtml(url.href)}"
+                                aria-label="Explore ${count} projects using ${escapeHtml(tool.name)}"
                             >
 
-                                <span class="technology-name">
-                                    ${escapeHtml(tool.name)}
-                                </span>
+                                ${content}
 
-                                <span class="technology-count">
-                                    ${count === 0
-                                        ? "Toolkit"
-                                        : `${count} project${count === 1 ? "" : "s"}`
-                                    }
-                                </span>
+                            </a>
 
-                            </button>
                         `;
 
                     }).join("")}
@@ -82,40 +117,4 @@ export function renderTechnologyEcosystem(container) {
         `;
 
     }).join("");
-
-    container.addEventListener("click", event => {
-
-        const button =
-            event.target.closest("[data-technology]");
-
-        if (!button || button.disabled) return;
-
-        const searchInput =
-            document.querySelector("#project-search");
-
-        const resetButton =
-            document.querySelector("#reset-filters");
-
-        const projectSection =
-            document.querySelector("#projects");
-
-        if (!searchInput || !projectSection) return;
-
-        resetButton?.click();
-
-        searchInput.value = button.dataset.technology;
-
-        searchInput.dispatchEvent(
-            new Event("input", { bubbles: true })
-        );
-
-        projectSection.scrollIntoView({
-            behavior: window.matchMedia(
-                "(prefers-reduced-motion: reduce)"
-            ).matches ? "instant" : "smooth"
-        });
-
-        searchInput.focus({ preventScroll: true });
-
-    });
 }

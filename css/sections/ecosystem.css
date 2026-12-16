@@ -107,3 +107,14 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+.technology-static {
+    cursor: default;
+    opacity: 0.85;
+}
+
+.technology-static:hover {
+    transform: none !important;
+    border-color: var(--line) !important;
+    background: var(--surface-soft) !important;
+}
