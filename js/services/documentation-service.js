@@ -12,7 +12,7 @@ import { caseStudies } from "../../data/case-studies.js";
 
 import { safeUrl } from "../utils/helpers.js";
 
-
+import { canAssessDocumentation, isRestrictedProject, isEmbargoedProject } from "./disclosure-service.js";
 /* ==========================================
    DOCUMENTATION ASSESSMENT FRAMEWORK
 ========================================== */
@@ -141,9 +141,17 @@ function hasSupportingResources(project) {
 export function assessProjectDocumentation(project) {
 
     if (!project || !project.slug) {
-
         throw new TypeError(
             "A valid project is required."
+        );
+    }
+
+    if (!canAssessDocumentation(project)) {
+
+        throw new Error(
+
+            `${project.id}: Full documentation assessment is not applicable.`
+
         );
 
     }
@@ -284,21 +292,25 @@ export function assessProjectDocumentation(project) {
 
 export function getDocumentationAudit() {
 
-    return projects.map(
+    return projects
 
-        project =>
+        .filter(canAssessDocumentation)
+
+        .map(project =>
 
             assessProjectDocumentation(project)
 
-    ).sort((a, b) =>
-
-        a.score - b.score ||
-
-        String(a.id).localeCompare(
-            String(b.id)
         )
 
-    );
+        .sort((a, b) =>
+
+            a.score - b.score ||
+
+            String(a.id).localeCompare(
+                String(b.id)
+            )
+
+        );
 
 }
 
@@ -436,5 +448,35 @@ export function getDocumentationGaps() {
         b.weight - a.weight
 
     );
+
+}
+
+export function getDisclosureStatistics() {
+
+    return {
+
+        totalProjects:
+
+            projects.length,
+
+        publiclyAssessable:
+
+            projects.filter(
+                canAssessDocumentation
+            ).length,
+
+        restrictedResearch:
+
+            projects.filter(
+                isRestrictedProject
+            ).length,
+
+        embargoedOrUnclassified:
+
+            projects.filter(
+                isEmbargoedProject
+            ).length
+
+    };
 
 }

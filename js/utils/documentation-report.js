@@ -9,7 +9,9 @@ import {
 
     getDocumentationStatistics,
 
-    getDocumentationGaps
+    getDocumentationGaps,
+
+    getDisclosureStatistics
 
 } from "../services/documentation-service.js";
 
@@ -35,6 +37,28 @@ export function reportDocumentationQuality() {
     );
 
     console.table(statistics);
+
+    console.groupCollapsed(
+
+        "[Portfolio] Research disclosure statistics"
+
+    );
+
+    console.table(
+
+        getDisclosureStatistics()
+
+    );
+
+    console.info(
+
+        "Restricted research is intentionally excluded " +
+
+        "from full public documentation assessment."
+
+    );
+
+    console.groupEnd();
 
     console.table(
 

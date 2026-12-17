@@ -48,7 +48,7 @@
 /* ==========================================
    PROJECTS AND RESEARCH
 ========================================== */
-
+@import url("./sections/research-disclosure.css");
 @import url("./sections/project-library.css");
 @import url("./sections/case-study.css");
 @import url("./sections/research.css");

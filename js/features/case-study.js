@@ -2,6 +2,19 @@
 /* ==========================================
    TECHNICAL CASE STUDY RENDERING ENGINE
 ========================================== */
+import {
+
+    isProjectVisible,
+
+    canShowDetailedDocumentation
+
+} from "../services/disclosure-service.js";
+
+import {
+
+    renderResearchDisclosure
+
+} from "../components/research-disclosure.js";
 
 import {
     caseStudies
@@ -80,11 +93,10 @@ function renderExternalLinks(project) {
         return `
 
             <a
-                class="button ${
-                    index === 0
-                        ? "button-primary"
-                        : "button-outline"
-                }"
+                class="button ${index === 0
+                ? "button-primary"
+                : "button-outline"
+            }"
                 href="${escapeHtml(url)}"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -161,6 +173,170 @@ function renderSection(id, number, title, content) {
     `;
 }
 
+/* ==========================================
+   RESTRICTED RESEARCH CASE STUDY
+========================================== */
+
+function renderRestrictedCaseStudy(root, project) {
+
+    const homeUrl = assetUrl("index.html");
+
+    const libraryUrl = assetUrl("pages/projects.html");
+
+
+    document.title =
+
+        `${project.shortTitle} | Shadreck Ngomane`;
+
+
+    document.querySelector(
+
+        'meta[name="description"]'
+
+    )?.setAttribute(
+
+        "content",
+
+        project.description
+
+    );
+
+
+    root.innerHTML = `
+
+        <section class="case-hero">
+
+            <div class="container">
+
+                <nav
+                    class="breadcrumbs"
+                    aria-label="Breadcrumb"
+                >
+
+                    <a href="${escapeHtml(homeUrl)}">
+
+                        Home
+
+                    </a>
+
+                    <span aria-hidden="true">/</span>
+
+                    <a href="${escapeHtml(libraryUrl)}">
+
+                        Projects
+
+                    </a>
+
+                    <span aria-hidden="true">/</span>
+
+                    <span aria-current="page">
+
+                        Research
+
+                    </span>
+
+                </nav>
+
+
+                <div class="case-meta">
+
+                    <span class="case-project-id">
+
+                        ${escapeHtml(project.id)}
+
+                    </span>
+
+                    <span class="badge badge-neutral">
+
+                        Postgraduate Research
+
+                    </span>
+
+                    <span class="badge badge-progress">
+
+                        ${escapeHtml(project.status)}
+
+                    </span>
+
+                </div>
+
+
+                <h1>
+
+                    ${escapeHtml(project.title)}
+
+                </h1>
+
+
+                <p class="case-description">
+
+                    ${escapeHtml(project.description)}
+
+                </p>
+
+
+                <div class="tag-list">
+
+                    ${(project.tools ?? []).map(tool => `
+
+                        <span class="tag">
+
+                            ${escapeHtml(tool)}
+
+                        </span>
+
+                    `).join("")}
+
+                </div>
+
+
+                ${renderResearchDisclosure(project)}
+
+            </div>
+
+        </section>
+
+
+        <section class="section">
+
+            <div class="container">
+
+                <span class="eyebrow">
+
+                    Research Overview
+
+                </span>
+
+                <h2>Research objective</h2>
+
+                <p>
+
+                    ${escapeHtml(project.objective)}
+
+                </p>
+
+
+                <div class="case-actions">
+
+                    <a
+                        class="button button-outline"
+                        href="${escapeHtml(libraryUrl)}"
+                    >
+
+                        Return to project library
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    `;
+
+}
+
 export function initCaseStudy() {
 
     const page = document.querySelector(
@@ -180,7 +356,7 @@ export function initCaseStudy() {
 
     /* Invalid project route */
 
-    if (!project) {
+    if (!project || !isProjectVisible(project)) {
 
         root.innerHTML = `
 
@@ -210,6 +386,16 @@ export function initCaseStudy() {
     }
 
     const details = caseStudies[slug] ?? {};
+
+    /* Restricted research rendering */
+
+    if (!canShowDetailedDocumentation(project)) {
+
+        renderRestrictedCaseStudy(root, project);
+
+        return;
+
+    }
 
     const image = assetUrl(project.image);
 
@@ -306,11 +492,10 @@ export function initCaseStudy() {
 
                     </span>
 
-                    <span class="badge ${
-                        project.status.toLowerCase().includes("progress")
-                            ? "badge-progress"
-                            : "badge-neutral"
-                    }">
+                    <span class="badge ${project.status.toLowerCase().includes("progress")
+            ? "badge-progress"
+            : "badge-neutral"
+        }">
 
                         ${escapeHtml(project.status)}
 
@@ -327,8 +512,8 @@ export function initCaseStudy() {
                 <p class="case-subtitle">
 
                     ${escapeHtml(
-                        details.subtitle || project.title
-                    )}
+            details.subtitle || project.title
+        )}
 
                 </p>
 
@@ -434,10 +619,10 @@ export function initCaseStudy() {
             <div class="case-content">
 
                 ${renderSection(
-                    "overview",
-                    "01",
-                    "Project overview",
-                    `
+            "overview",
+            "01",
+            "Project overview",
+            `
                         <p>
                             ${escapeHtml(project.description)}
                         </p>
@@ -456,23 +641,23 @@ export function initCaseStudy() {
 
                         ${renderList(details.highlights)}
                     `
-                )}
+        )}
 
                 ${renderSection(
-                    "data-sources",
-                    "02",
-                    "Data sources",
-                    renderList(
-                        project.dataSources,
-                        "Detailed dataset source documentation is pending."
-                    )
-                )}
+            "data-sources",
+            "02",
+            "Data sources",
+            renderList(
+                project.dataSources,
+                "Detailed dataset source documentation is pending."
+            )
+        )}
 
                 ${renderSection(
-                    "architecture",
-                    "03",
-                    "Technical architecture",
-                    `
+            "architecture",
+            "03",
+            "Technical architecture",
+            `
                         <p class="case-muted">
                             High-level workflow based on
                             the documented project description.
@@ -480,24 +665,24 @@ export function initCaseStudy() {
 
                         <div id="case-architecture"></div>
                     `
-                )}
+        )}
 
                 ${renderSection(
-                    "methodology",
-                    "04",
-                    "Methodology",
-                    `
+            "methodology",
+            "04",
+            "Methodology",
+            `
                         <ol class="methodology-list">
 
                             ${project.methodology.map(
-                                (step, index) => `
+                (step, index) => `
 
                                     <li>
 
                                         <span>
 
                                             ${String(index + 1)
-                                                .padStart(2, "0")}
+                        .padStart(2, "0")}
 
                                         </span>
 
@@ -510,51 +695,51 @@ export function initCaseStudy() {
                                     </li>
 
                                 `
-                            ).join("")}
+            ).join("")}
 
                         </ol>
                     `
-                )}
+        )}
 
                 ${renderSection(
-                    "findings",
-                    "05",
-                    "Key findings",
-                    renderList(
-                        details.findings,
-                        "Detailed findings are pending documentation. Refer to the available project repository or publication for the current analytical results."
-                    )
-                )}
+            "findings",
+            "05",
+            "Key findings",
+            renderList(
+                details.findings,
+                "Detailed findings are pending documentation. Refer to the available project repository or publication for the current analytical results."
+            )
+        )}
 
                 ${renderSection(
-                    "deliverables",
-                    "06",
-                    "Project deliverables",
-                    renderList(project.deliverables)
-                )}
+            "deliverables",
+            "06",
+            "Project deliverables",
+            renderList(project.deliverables)
+        )}
 
                 ${renderSection(
-                    "gallery",
-                    "07",
-                    "Visualisations and outputs",
-                    '<div id="case-gallery"></div>'
-                )}
+            "gallery",
+            "07",
+            "Visualisations and outputs",
+            '<div id="case-gallery"></div>'
+        )}
 
                 ${renderSection(
-                    "limitations",
-                    "08",
-                    "Limitations and considerations",
-                    renderList(
-                        project.limitations,
-                        "Project-specific limitations have not yet been fully documented."
-                    )
-                )}
+            "limitations",
+            "08",
+            "Limitations and considerations",
+            renderList(
+                project.limitations,
+                "Project-specific limitations have not yet been fully documented."
+            )
+        )}
 
                 ${renderSection(
-                    "reproducibility",
-                    "09",
-                    "Reproducibility",
-                    `
+            "reproducibility",
+            "09",
+            "Reproducibility",
+            `
                         <p>
                             Review the available project
                             documentation and source materials
@@ -569,7 +754,7 @@ export function initCaseStudy() {
 
                         </div>
                     `
-                )}
+        )}
 
             </div>
 

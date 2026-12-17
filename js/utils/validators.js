@@ -2,6 +2,17 @@
 /* ==========================================
    PORTFOLIO DATA QUALITY VALIDATION
 ========================================== */
+import {
+
+    DISCLOSURE_LEVELS,
+
+    isRestrictedProject,
+
+    isEmbargoedProject,
+
+    canShowDetailedDocumentation
+
+} from "../services/disclosure-service.js";
 
 const REQUIRED_FIELDS = [
     "id",
@@ -56,6 +67,108 @@ export function validateProjects(projects) {
 
         const reference =
             project.id || `Project ${index + 1}`;
+
+
+        /* Research disclosure validation */
+
+        if (
+
+            !Object.values(DISCLOSURE_LEVELS)
+                .includes(project.disclosure)
+
+        ) {
+
+            errors.push(
+
+                `${reference}: Invalid or missing disclosure classification.`
+
+            );
+
+        }
+
+        if (isEmbargoedProject(project)) {
+
+            errors.push(
+
+                `${reference}: Embargoed or unclassified project must not be included in the public catalogue.`
+
+            );
+
+        }
+
+        if (isRestrictedProject(project)) {
+
+            const restrictedArrays = [
+
+                "dataSources",
+
+                "metrics",
+
+                "deliverables",
+
+                "gallery"
+
+            ];
+
+            restrictedArrays.forEach(field => {
+
+                if (
+
+                    Array.isArray(project[field]) &&
+
+                    project[field].length > 0
+
+                ) {
+
+                    errors.push(
+
+                        `${reference}: Restricted project contains '${field}' documentation.`
+
+                    );
+
+                }
+
+            });
+
+            const restrictedLinks = [
+
+                "repo",
+
+                "article",
+
+                "kaggle",
+
+                "demo",
+
+                "image"
+
+            ];
+
+            restrictedLinks.forEach(field => {
+
+                if (project[field]) {
+
+                    errors.push(
+
+                        `${reference}: Restricted project contains a prohibited '${field}' resource.`
+
+                    );
+
+                }
+
+            });
+
+            if (!project.disclosureNotice?.trim()) {
+
+                errors.push(
+
+                    `${reference}: Restricted research requires a disclosure notice.`
+
+                );
+
+            }
+
+        }
 
         REQUIRED_FIELDS.forEach(field => {
 
@@ -137,37 +250,61 @@ export function validateProjects(projects) {
             );
         }
 
-        if (!project.image) {
 
-            warnings.push(
-                `${reference}: No project cover defined.`
-            );
-        }
+        /* Public documentation requirements */
 
-        if (!project.dataSources?.length) {
+        if (canShowDetailedDocumentation(project)) {
 
-            warnings.push(
-                `${reference}: Data sources need documentation.`
-            );
-        }
+            if (!project.image) {
 
-        if (!project.limitations?.length) {
+                warnings.push(
 
-            warnings.push(
-                `${reference}: Limitations need documentation.`
-            );
-        }
+                    `${reference}: No project cover defined.`
 
-        if (
-            !project.repo &&
-            !project.article &&
-            !project.kaggle &&
-            !project.demo
-        ) {
+                );
 
-            warnings.push(
-                `${reference}: No external project links.`
-            );
+            }
+
+            if (!project.dataSources?.length) {
+
+                warnings.push(
+
+                    `${reference}: Data sources need documentation.`
+
+                );
+
+            }
+
+            if (!project.limitations?.length) {
+
+                warnings.push(
+
+                    `${reference}: Limitations need documentation.`
+
+                );
+
+            }
+
+            if (
+
+                !project.repo &&
+
+                !project.article &&
+
+                !project.kaggle &&
+
+                !project.demo
+
+            ) {
+
+                warnings.push(
+
+                    `${reference}: No external project links.`
+
+                );
+
+            }
+
         }
     });
 
