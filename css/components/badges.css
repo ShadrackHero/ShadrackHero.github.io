@@ -1,0 +1,123 @@
+
+/* ==========================================
+   TECHNOLOGY TAGS AND STATUS BADGES
+========================================== */
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 6px 12px;
+
+    background: var(--surface-soft);
+    color: var(--muted);
+
+    border: 1px solid var(--line);
+    border-radius: var(--radius-full);
+
+    font-size: 0.76rem;
+    font-weight: 600;
+    line-height: 1.4;
+
+    transition:
+        transform var(--transition-fast),
+        color var(--transition-fast),
+        background var(--transition-fast),
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+.tag:hover {
+    transform: translateY(-3px);
+    color: var(--text);
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Generic badge */
+
+.badge,
+.project-status,
+.featured-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    width: fit-content;
+    padding: 6px 11px;
+
+    border: 1px solid var(--line);
+    border-radius: var(--radius-full);
+
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* Featured projects */
+
+.featured-badge,
+.badge-featured {
+    color: var(--text);
+    background: var(--accent-soft);
+    border-color: var(--accent);
+}
+
+/* Published and completed */
+
+.project-status,
+.badge-published,
+.badge-completed {
+    color: var(--teal);
+    background: color-mix(
+        in srgb,
+        var(--teal) 10%,
+        var(--surface)
+    );
+    border-color: color-mix(
+        in srgb,
+        var(--teal) 25%,
+        var(--line)
+    );
+}
+
+/* Work in progress */
+
+.badge-progress {
+    color: var(--text);
+    background: var(--accent-soft);
+    border-color: var(--accent);
+}
+
+/* Neutral status */
+
+.badge-neutral {
+    color: var(--muted);
+    background: var(--surface-soft);
+}
+
+/* Availability indicator */
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 0 4px color-mix(
+        in srgb,
+        var(--teal) 15%,
+        transparent
+    );
+}

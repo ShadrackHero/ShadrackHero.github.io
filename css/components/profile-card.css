@@ -1,0 +1,219 @@
+
+/* ==========================================
+   PROFESSIONAL PROFILE CARD
+========================================== */
+
+.profile-card {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    flex-direction: column;
+
+    height: 100%;
+    padding: clamp(20px, 3vw, 32px);
+
+    background:
+        radial-gradient(
+            circle at 50% 25%,
+            var(--accent-soft),
+            transparent 55%
+        ),
+        var(--surface);
+
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+}
+
+.profile-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile-label,
+.profile-reference {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+}
+
+.profile-reference {
+    color: var(--teal);
+}
+
+.profile-visual {
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    min-height: 260px;
+    margin: 12px 0;
+
+    background-image:
+        linear-gradient(
+            var(--line) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            var(--line) 1px,
+            transparent 1px
+        );
+
+    background-size: 32px 32px;
+    border-radius: var(--radius-lg);
+}
+
+.profile-avatar {
+    position: relative;
+    z-index: 2;
+
+    display: grid;
+    place-items: center;
+
+    width: 150px;
+    height: 150px;
+
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+
+    background: var(--surface);
+    overflow: hidden;
+}
+
+.profile-initials {
+    font-family: var(--font-heading);
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: -0.08em;
+    color: var(--accent);
+}
+
+.profile-image {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.profile-orbit {
+    position: absolute;
+
+    border: 1px dashed var(--accent);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.orbit-one {
+    width: 190px;
+    height: 190px;
+    opacity: 0.65;
+
+    animation: orbit-spin 35s linear infinite;
+}
+
+.orbit-two {
+    width: 230px;
+    height: 230px;
+
+    border-color: var(--teal);
+    opacity: 0.35;
+
+    animation: orbit-spin 50s linear infinite reverse;
+}
+
+.orbit-one::before,
+.orbit-two::before {
+    content: "";
+    position: absolute;
+
+    width: 9px;
+    height: 9px;
+
+    top: 50%;
+    left: -5px;
+
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.orbit-two::before {
+    background: var(--teal);
+}
+
+@keyframes orbit-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.profile-information h2 {
+    font-size: 1.65rem;
+    margin-bottom: 8px;
+}
+
+.profile-information p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+}
+
+.profile-location {
+    display: block;
+    color: var(--muted);
+    font-size: 0.82rem;
+}
+
+.availability-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: 18px;
+    padding: 8px 12px;
+
+    border: 1px solid var(--line);
+    border-radius: var(--radius-full);
+
+    color: var(--teal);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.profile-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+
+    margin-top: 24px;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--line);
+}
+
+.profile-socials a {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.profile-socials a:hover {
+    color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .profile-orbit {
+        animation: none;
+    }
+}

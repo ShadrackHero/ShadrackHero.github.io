@@ -1,0 +1,416 @@
+
+<!doctype html>
+<html lang="en" data-theme="light">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <title>
+        Project Library | Shadreck Ngomane
+    </title>
+
+    <meta
+        name="description"
+        content="Explore Shadreck Ngomane's data engineering, analytics, statistical research and full-stack development projects."
+    >
+
+    <meta name="author" content="Shadreck Ngomane">
+
+    <meta name="theme-color" content="#06070a">
+
+    <link
+        rel="canonical"
+        href="https://shadrackhero.github.io/pages/projects.html"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="../css/main.css">
+
+</head>
+
+
+<body data-page="projects" id="top">
+
+    <header data-site-header></header>
+
+
+    <main id="main-content">
+
+        <!-- PAGE INTRODUCTION -->
+
+        <section class="library-hero">
+
+            <div class="container">
+
+                <nav
+                    class="breadcrumbs"
+                    aria-label="Breadcrumb"
+                >
+
+                    <a href="../index.html">Home</a>
+
+                    <span aria-hidden="true">/</span>
+
+                    <span aria-current="page">
+                        Project library
+                    </span>
+
+                </nav>
+
+                <span class="eyebrow">
+                    Technical portfolio
+                </span>
+
+                <h1>
+                    Explore my
+                    <span class="highlight">work.</span>
+                </h1>
+
+                <p class="library-intro">
+
+                    A curated collection of projects spanning
+                    data engineering, business intelligence,
+                    statistical research, mathematical modelling
+                    and full-stack application development.
+
+                </p>
+
+                <div
+                    class="library-summary"
+                    id="library-summary"
+                ></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECT DISCOVERY -->
+
+        <section
+            class="section library-section"
+            aria-labelledby="library-title"
+        >
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            Project discovery
+                        </span>
+
+                        <h2 id="library-title">
+                            Find work that interests you.
+                        </h2>
+
+                    </div>
+
+                    <p>
+                        Explore by discipline, technology,
+                        application domain or analytical method.
+                    </p>
+
+                </div>
+
+
+                <div class="library-controls">
+
+                    <div class="library-search-field">
+
+                        <label for="library-search">
+                            Search the catalogue
+                        </label>
+
+                        <div class="search-input-wrapper">
+
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="20"
+                                height="20"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                aria-hidden="true"
+                            >
+                                <circle
+                                    cx="11"
+                                    cy="11"
+                                    r="7"
+                                ></circle>
+
+                                <path d="m20 20-4-4"></path>
+                            </svg>
+
+                            <input
+                                type="search"
+                                id="library-search"
+                                placeholder="Search SQL, regression, ETL, Power BI..."
+                                autocomplete="off"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="library-filter-grid">
+
+                        <div class="library-field">
+
+                            <label for="library-category">
+                                Discipline
+                            </label>
+
+                            <select id="library-category">
+
+                                <option value="All">
+                                    All disciplines
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="library-field">
+
+                            <label for="library-technology">
+                                Technology
+                            </label>
+
+                            <select id="library-technology">
+
+                                <option value="All">
+                                    All technologies
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="library-field">
+
+                            <label for="library-domain">
+                                Application domain
+                            </label>
+
+                            <select id="library-domain">
+
+                                <option value="All">
+                                    All domains
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="library-control-bottom">
+
+                        <label class="library-checkbox">
+
+                            <input
+                                type="checkbox"
+                                id="library-featured"
+                            >
+
+                            Featured projects only
+
+                        </label>
+
+                        <button
+                            type="button"
+                            class="button button-outline button-sm"
+                            id="library-reset"
+                        >
+                            Reset all filters
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACTIVE FILTERS -->
+
+                <div
+                    class="library-active-filters"
+                    id="library-active-filters"
+                    hidden
+                ></div>
+
+
+                <!-- RESULTS TOOLBAR -->
+
+                <div class="library-results-toolbar">
+
+                    <span
+                        class="library-count"
+                        id="library-count"
+                        aria-live="polite"
+                    ></span>
+
+                    <div class="library-result-actions">
+
+                        <div class="library-sort-field">
+
+                            <label for="library-sort">
+                                Sort by
+                            </label>
+
+                            <select id="library-sort">
+
+                                <option value="default">
+                                    Catalogue order
+                                </option>
+
+                                <option value="featured">
+                                    Featured first
+                                </option>
+
+                                <option value="az">
+                                    Title A–Z
+                                </option>
+
+                                <option value="za">
+                                    Title Z–A
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div
+                            class="library-view-switch"
+                            role="group"
+                            aria-label="Project display mode"
+                        >
+
+                            <button
+                                type="button"
+                                data-library-view="grid"
+                                aria-pressed="true"
+                            >
+                                Grid
+                            </button>
+
+                            <button
+                                type="button"
+                                data-library-view="list"
+                                aria-pressed="false"
+                            >
+                                List
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROJECT RESULTS -->
+
+                <div
+                    class="project-grid library-grid"
+                    id="library-grid"
+                ></div>
+
+                <noscript>
+
+                    <p>
+                        JavaScript is required to use the
+                        interactive project library.
+
+                        You can also explore my repositories
+                        directly on
+
+                        <a href="https://github.com/ShadrackHero">
+                            GitHub
+                        </a>.
+                    </p>
+
+                </noscript>
+
+            </div>
+
+        </section>
+
+
+        <!-- CALL TO ACTION -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="contact-panel">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            Let's collaborate
+                        </span>
+
+                        <h2>
+                            Interested in my work?
+                        </h2>
+
+                        <p>
+                            Open to conversations about data,
+                            analytics, research and engineering.
+                        </p>
+
+                    </div>
+
+                    <a
+                        class="button"
+                        href="contact.html"
+                    >
+                        Get in touch ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer data-site-footer></footer>
+
+    <script
+        type="module"
+        src="../js/main.js"
+    ></script>
+
+</body>
+
+</html>

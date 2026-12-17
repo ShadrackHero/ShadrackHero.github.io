@@ -1,0 +1,60 @@
+
+/* ==========================================
+   FEATURED PROJECT SHOWCASE
+========================================== */
+
+.featured-section {
+    position: relative;
+}
+
+.featured-project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.featured-project-grid .project-card {
+    border-radius: var(--radius-xl);
+}
+
+.featured-project-grid .card-media {
+    aspect-ratio: 16 / 10;
+}
+
+.featured-project-grid .card-body {
+    padding: clamp(20px, 3vw, 28px);
+}
+
+.featured-project-grid .project-card h3 {
+    font-size: 1.35rem;
+}
+
+.section-index {
+    display: inline-block;
+
+    margin-bottom: 14px;
+
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+}
+
+.section-action {
+    display: flex;
+    justify-content: center;
+
+    margin-top: 32px;
+}
+
+@media (max-width: 1000px) {
+    .featured-project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 680px) {
+    .featured-project-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

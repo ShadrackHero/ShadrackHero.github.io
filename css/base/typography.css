@@ -1,0 +1,70 @@
+/* ==========================================
+   TYPOGRAPHY SYSTEM
+========================================== */
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+}
+
+h1 {
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+}
+
+h2 {
+    font-size: clamp(1.9rem, 4vw, 3rem);
+}
+
+h3 {
+    font-size: clamp(1.15rem, 2vw, 1.5rem);
+}
+
+p {
+    line-height: 1.75;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--teal);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.eyebrow::before {
+    content: "";
+    width: 24px;
+    height: 2px;
+    background: var(--accent);
+}
+
+.highlight {
+    color: var(--accent);
+}
+
+.text-muted {
+    color: var(--muted);
+}
+
+.text-mono {
+    font-family: var(--font-mono);
+}
+
+.text-link {
+    color: var(--teal);
+    font-weight: 700;
+    transition: color var(--transition-fast);
+}
+
+.text-link:hover {
+    color: var(--accent);
+}

@@ -1,0 +1,195 @@
+
+/* ==========================================
+   PROFESSIONAL PAGE DESIGN SYSTEM
+   Phase 10
+========================================== */
+
+.professional-page {
+    min-height: 75vh;
+}
+
+/* PAGE INTRODUCTION */
+
+.professional-hero {
+    padding: clamp(64px, 9vw, 120px) 0 48px;
+    border-bottom: 1px solid var(--border, rgba(128, 128, 128, 0.22));
+}
+
+.professional-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent, currentColor);
+}
+
+.professional-hero h1 {
+    max-width: 950px;
+    margin: 0 0 22px;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+}
+
+.professional-lead {
+    max-width: 800px;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    line-height: 1.8;
+    opacity: 0.82;
+}
+
+/* CONTENT SECTIONS */
+
+.professional-section {
+    padding: clamp(40px, 6vw, 80px) 0;
+}
+
+.professional-section + .professional-section {
+    border-top: 1px solid var(--border, rgba(128, 128, 128, 0.22));
+}
+
+.professional-section-heading {
+    margin-bottom: 32px;
+}
+
+.professional-section-heading h2 {
+    margin-bottom: 12px;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    letter-spacing: -0.025em;
+}
+
+.professional-section-heading p {
+    max-width: 720px;
+    line-height: 1.75;
+    opacity: 0.78;
+}
+
+/* SHARED GRID */
+
+.professional-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* SHARED CARD SYSTEM */
+
+.academic-card,
+.career-card,
+.credential-card,
+.professional-panel,
+.contact-card,
+.capability-card {
+    min-width: 0;
+    padding: clamp(20px, 3vw, 32px);
+    border: 1px solid var(--border, rgba(128, 128, 128, 0.25));
+    border-radius: 16px;
+    background: var(--surface, transparent);
+    transition:
+        transform 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+@media (hover: hover) {
+    .academic-card:hover,
+    .career-card:hover,
+    .credential-card:hover,
+    .contact-card:hover,
+    .capability-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--accent, currentColor);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    }
+}
+
+.professional-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.professional-reference {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.65;
+}
+
+.professional-organization {
+    margin: 10px 0;
+    font-weight: 600;
+    color: var(--accent, currentColor);
+}
+
+.professional-date {
+    display: block;
+    margin: 14px 0;
+    font-size: 0.85rem;
+    opacity: 0.75;
+}
+
+.professional-panel p,
+.academic-card p,
+.career-card p,
+.credential-card p {
+    line-height: 1.75;
+}
+
+/* PAGE ACTIONS */
+
+.professional-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 28px;
+}
+
+/* ACCESSIBILITY */
+
+.professional-page :focus-visible {
+    outline: 2px solid var(--accent, currentColor);
+    outline-offset: 4px;
+}
+
+.professional-page [hidden] {
+    display: none !important;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+    .professional-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .professional-hero {
+        padding-top: 56px;
+        padding-bottom: 36px;
+    }
+
+    .professional-section {
+        padding: 40px 0;
+    }
+
+    .professional-actions {
+        align-items: stretch;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .professional-page *,
+    .professional-page *::before,
+    .professional-page *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

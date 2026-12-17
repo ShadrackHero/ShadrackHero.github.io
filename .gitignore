@@ -1,0 +1,29 @@
+# Development environment
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
+original-index.html
+
+# Python
+__pycache__/
+.venv/
+
+# Node.js (future tooling)
+node_modules/
+
+# Environment variables
+.env
+.env.local
+
+# Local development audit files
+/case_studies_audit.txt
+/documentation_baseline.json
+/projects_audit.txt
