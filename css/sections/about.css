@@ -1,0 +1,100 @@
+
+/* ==========================================
+   ABOUT PAGE
+========================================== */
+
+.about-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.5fr)
+        minmax(280px, 1fr);
+    align-items: start;
+    gap: clamp(32px, 5vw, 80px);
+}
+
+.about-narrative h2 {
+    margin-bottom: 24px;
+    font-size: clamp(1.8rem, 3.5vw, 3rem);
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+}
+
+.about-narrative > p {
+    margin-bottom: 20px;
+    font-size: 1.05rem;
+    line-height: 1.9;
+    opacity: 0.84;
+}
+
+.about-quote {
+    margin-top: 32px;
+    padding: 22px 26px;
+    border-left: 3px solid var(--accent, currentColor);
+    background: var(--surface, transparent);
+    border-radius: 0 10px 10px 0;
+}
+
+.about-quote p {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.7;
+}
+
+#about-profile {
+    min-width: 0;
+}
+
+/* ANALYTICAL METHODOLOGY */
+
+.methodology-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.methodology-step {
+    padding: 24px 0;
+    border-top: 2px solid var(--border, rgba(128, 128, 128, 0.3));
+}
+
+.methodology-step > span {
+    display: block;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--accent, currentColor);
+}
+
+.methodology-step h3 {
+    margin-bottom: 12px;
+}
+
+.methodology-step p {
+    line-height: 1.7;
+    opacity: 0.78;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .about-layout {
+        grid-template-columns: 1fr;
+    }
+
+    #about-profile {
+        max-width: 500px;
+        width: 100%;
+        margin-inline: auto;
+    }
+
+    .methodology-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .methodology-grid {
+        grid-template-columns: 1fr;
+    }
+}

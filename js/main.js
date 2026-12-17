@@ -34,10 +34,19 @@ import {
 import {
     initFooter
 } from "./components/footer.js";
+import {
+    renderSiteHeader
+} from "./components/site-header.js";
+
+import {
+    renderSiteFooter
+} from "./components/site-footer.js";
 
 
 // Application features
-
+import {
+    initProfessionalPages
+} from "./features/professional-pages.js";
 import {
     initProjectLibrary
 } from "./features/project-filter.js";
@@ -65,6 +74,30 @@ import {
 
 
 const modules = [
+
+    {
+        name: "Site header",
+        initialize: renderSiteHeader,
+        requiresData: false
+    },
+
+    {
+        name: "Site footer",
+        initialize: renderSiteFooter,
+        requiresData: false
+    },
+
+    {
+        name: "Site header",
+        initialize: renderSiteHeader,
+        requiresData: false
+    },
+
+    {
+        name: "Site footer",
+        initialize: renderSiteFooter,
+        requiresData: false
+    },
 
     {
         name: "Theme",
@@ -112,6 +145,18 @@ const modules = [
         name: "Research hub",
         initialize: initResearchHub,
         requiresData: true
+    },
+
+    {
+        name: "Professional pages",
+        initialize: initProfessionalPages,
+        requiresData: false
+    },
+
+    {
+        name: "Professional pages",
+        initialize: initProfessionalPages,
+        requiresData: false
     },
 
     {

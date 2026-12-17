@@ -9,7 +9,17 @@
 @import url("./sections/case-study.css");
 @import url("./sections/research.css");
 @import url("./legacy.css");
+/* ==========================================
+   PROFESSIONAL PAGES
+========================================== */
 
+@import url("./sections/professional.css");
+@import url("./sections/about.css");
+@import url("./sections/capabilities.css");
+@import url("./sections/experience.css");
+@import url("./sections/education.css");
+@import url("./sections/certifications.css");
+@import url("./sections/contact.css");
 /* Design system */
 
 @import url("./base/variables.css");
