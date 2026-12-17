@@ -2,13 +2,58 @@
 /* ==========================================
    SHADRECK NGOMANE
    PORTFOLIO MASTER STYLESHEET
+
+   Phase 10 — Professional Platform
 ========================================== */
 
 /* Temporary legacy foundation */
+
+@import url("./legacy.css");
+
+
+/* ==========================================
+   DESIGN SYSTEM
+========================================== */
+
+@import url("./base/variables.css");
+@import url("./base/reset.css");
+@import url("./base/typography.css");
+@import url("./base/layout.css");
+
+
+/* ==========================================
+   REUSABLE COMPONENTS
+========================================== */
+
+@import url("./components/navigation.css");
+@import url("./components/buttons.css");
+@import url("./components/cards.css");
+@import url("./components/badges.css");
+@import url("./components/footer.css");
+@import url("./components/profile-card.css");
+@import url("./components/statistics.css");
+
+
+/* ==========================================
+   HOMEPAGE
+========================================== */
+
+@import url("./sections/hero.css");
+@import url("./sections/featured.css");
+@import url("./sections/publications.css");
+@import url("./sections/ecosystem.css");
+@import url("./sections/homepage.css");
+
+
+/* ==========================================
+   PROJECTS AND RESEARCH
+========================================== */
+
 @import url("./sections/project-library.css");
 @import url("./sections/case-study.css");
 @import url("./sections/research.css");
-@import url("./legacy.css");
+
+
 /* ==========================================
    PROFESSIONAL PAGES
 ========================================== */
@@ -20,43 +65,17 @@
 @import url("./sections/education.css");
 @import url("./sections/certifications.css");
 @import url("./sections/contact.css");
-/* Design system */
 
-@import url("./base/variables.css");
-@import url("./base/reset.css");
-@import url("./base/typography.css");
-@import url("./base/layout.css");
 
-/* Reusable components */
-
-@import url("./components/navigation.css");
-@import url("./components/buttons.css");
-@import url("./components/cards.css");
-@import url("./components/badges.css");
-@import url("./components/footer.css");
-
-@import url("./components/profile-card.css");
-@import url("./components/statistics.css");
-
-/* Homepage and page sections */
-
-@import url("./sections/hero.css");
-@import url("./sections/featured.css");
-@import url("./sections/publications.css");
-@import url("./sections/ecosystem.css");
-
-@import url("./sections/project-library.css");
-@import url("./sections/capabilities.css");
-@import url("./sections/about.css");
-@import url("./sections/experience.css");
-@import url("./sections/education.css");
-@import url("./sections/certifications.css");
-@import url("./sections/contact.css");
-
-/* Motion */
+/* ==========================================
+   MOTION
+========================================== */
 
 @import url("./components/animations.css");
 
-/* Responsive safeguards */
+
+/* ==========================================
+   RESPONSIVE SAFEGUARDS
+========================================== */
 
 @import url("./responsive.css");
