@@ -7,7 +7,9 @@
 ========================================== */
 
 // Data layer
-
+import {
+    reportDocumentationQuality
+} from "./utils/documentation-report.js";
 import { projects } from "../data/projects.js";
 import {
     initResearchHub
@@ -171,27 +173,20 @@ function validateData() {
     const result = validateProjects(projects);
 
     if (isDevelopment() || !result.valid) {
-
         console.groupCollapsed(
             "[Portfolio] Data quality report"
         );
-
         console.info(
             `Validation: ${result.valid ? "PASSED" : "FAILED"}`
         );
-
         console.info(
             `Errors: ${result.errors.length}`
         );
-
         console.info(
             `Documentation warnings: ${result.warnings.length}`
         );
-
         result.errors.forEach(error => {
-
             console.error(error);
-
         });
 
         result.warnings.forEach(warning => {
@@ -325,6 +320,9 @@ function initializeApplication() {
 
     /* Development diagnostics */
 
+
+    /* Development diagnostics */
+
     if (isDevelopment()) {
 
         console.groupCollapsed(
@@ -346,9 +344,25 @@ function initializeApplication() {
 
         console.groupEnd();
 
+
+        /* Phase 11 — Documentation intelligence */
+
+        /* Phase 11 — Documentation intelligence */
+
+        try {
+
+            reportDocumentationQuality();
+
+        } catch (error) {
+
+            console.error(
+                "[Portfolio] Documentation assessment failed.",
+                error
+            );
+
+        }
+
     }
-
-
     /* Final application report */
 
     const duration = (

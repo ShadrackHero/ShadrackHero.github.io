@@ -40,13 +40,34 @@ export const caseStudies = {
             "Reproducible research outputs"
         ],
 
-        findings: [],
+        findings: [
+
+            "Aggregate real GDP exceeded its pre-pandemic baseline by 2.24%, while real GDP per capita remained 5.36% lower.",
+            "The employment-to-population ratio declined by 2.70 percentage points.",
+            "Consumer prices increased cumulatively by 38.55% between October 2019 and October 2026.",
+            "Inflation-adjusted average monthly earnings increased by approximately 0.35% between November 2019 and May 2026.",
+            "The comparison of average quarterly GDP growth produced a HAC-robust p-value of 0.210, providing insufficient evidence of a difference at the conventional 5% significance level.",
+            "Observed economic output remained below selected historical trend projections, although these comparisons do not establish causation.",
+            "Recovery in aggregate production does not necessarily imply equivalent recovery in employment access or material living standards."
+        ],
 
         reproducibility: [
-            "Review the source repository and project documentation.",
-            "Inspect the processed datasets and analytical implementation.",
-            "Read the published article for interpretation and research context."
-        ]
+
+            "Clone the public ShadrackHero/sa-economic-recovery GitHub repository.",
+
+            "Create and activate an isolated Python virtual environment.",
+
+            "Install project dependencies using requirements.txt.",
+
+            "Ensure the required official statistical datasets are available in the data/raw directory.",
+
+            "Open notebooks/01_sa_economic_recovery_analysis.ipynb using Jupyter Notebook.",
+
+            "Execute the notebook sequentially to reproduce the data transformations, statistical analysis and visualisations.",
+
+            "Compare generated analytical outputs with the documented research findings."
+
+        ],
     },
 
     "student-performance": {

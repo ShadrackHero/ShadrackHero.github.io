@@ -13,6 +13,13 @@ export const projects = [
     {
         id: "PRJ-001",
         slug: "economic-recovery",
+        dataSources: [
+            "Statistics South Africa — Quarterly Gross Domestic Product (P0441).",
+            "Statistics South Africa — Mid-Year Population Estimates (P0302).",
+            "Statistics South Africa — Quarterly Labour Force Survey (P0211).",
+            "Statistics South Africa — Consumer Price Index (P0141).",
+            "Statistics South Africa — Quarterly Employment Statistics (P0277)."
+        ],
         shortTitle: "Economic Recovery",
 
         title: "Is South Africa’s Economy Really Recovering?",
@@ -73,7 +80,23 @@ export const projects = [
             "Published Medium article"
         ],
 
-        limitations: [],
+        limitations: [
+
+            "The indicators have different observation frequencies and reference dates, limiting direct period-to-period comparisons.",
+
+            "GDP per capita cannot describe how income is distributed across households.",
+
+            "Population reconstruction introduces estimation uncertainty into population-adjusted indicators.",
+
+            "National CPI may differ from the inflation experienced by individual households.",
+
+            "Earnings statistics exclude informal employment and agricultural workers; changes may also reflect seasonality and workforce composition.",
+
+            "Historical GDP projections and employment benchmarks provide descriptive comparisons rather than estimates of causal impacts.",
+
+            "The recovery scorecard presents separate economic indicators without imposing a composite weighting scheme."
+
+        ],
 
         image:
             "assets/images/projects/sa-economic-recovery.png",
