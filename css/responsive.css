@@ -1,12 +1,19 @@
 
 /* ==========================================
    GLOBAL RESPONSIVE SAFEGUARDS
+   Phase 10 — Professional Platform
+========================================== */
+
+
+/* ==========================================
+   TABLET AND MOBILE
 ========================================== */
 
 @media (max-width: 768px) {
+
     .hero-actions,
     .card-links,
-    .footer-links {
+    .professional-actions {
         flex-wrap: wrap;
     }
 
@@ -15,30 +22,35 @@
         align-items: flex-start;
     }
 
-    .contact-panel {
-        flex-direction: column;
-        align-items: flex-start;
-    }
 }
 
 @media (max-width: 480px) {
+
     .hero-actions .button {
         width: 100%;
     }
 
-    .contact-lines {
+    .contact-email,
+    .credential-reference {
         overflow-wrap: anywhere;
     }
 
     .project-grid,
-    .certifications-grid {
+    .academic-grid,
+    .credential-grid,
+    .professional-grid {
         grid-template-columns: minmax(0, 1fr);
     }
+
 }
 
-/* Respect user accessibility preferences */
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
 
 @media (prefers-reduced-motion: reduce) {
+
     html {
         scroll-behavior: auto !important;
     }
@@ -50,30 +62,74 @@
         transition-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
     }
+
 }
 
-/* Print-friendly professional information */
+
+/* ==========================================
+   PRINT OPTIMISATION
+========================================== */
 
 @media print {
+
+    :root,
+    [data-theme="dark"] {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --surface-soft: #f5f5f5;
+        --text: #000000;
+        --muted: #444444;
+        --line: #cccccc;
+        --accent: #333333;
+        --teal: #333333;
+    }
+
     .site-header,
+    .site-footer,
     .theme-toggle,
     .menu-toggle,
+    .home-skip-link,
     .hero-actions,
     .project-toolbar,
-    .site-footer,
+    .professional-actions,
+    .credential-controls,
+    .home-contact-decoration,
+    .home-research-visual,
     footer {
         display: none !important;
     }
 
     body {
-        background: white;
-        color: black;
+        background: white !important;
+        color: black !important;
+    }
+
+    .container {
+        width: 100%;
+        max-width: none;
+    }
+
+    .professional-hero,
+    .professional-section {
+        padding-block: 20px;
     }
 
     .project-card,
-    .experience-item,
-    .certification-card {
+    .career-card,
+    .academic-card,
+    .credential-card,
+    .professional-panel,
+    .capability-card,
+    .contact-card {
         break-inside: avoid;
-        box-shadow: none;
+        box-shadow: none !important;
+        transform: none !important;
     }
+
+    h1,
+    h2,
+    h3 {
+        break-after: avoid;
+    }
+
 }

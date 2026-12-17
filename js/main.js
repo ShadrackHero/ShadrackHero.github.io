@@ -32,9 +32,6 @@ import {
 } from "./components/navigation.js";
 
 import {
-    initFooter
-} from "./components/footer.js";
-import {
     renderSiteHeader
 } from "./components/site-header.js";
 
@@ -73,19 +70,13 @@ import {
 ========================================== */
 
 
+
+/* ==========================================
+   MODULE REGISTRY
+   Phase 10 — Professional Platform
+========================================== */
+
 const modules = [
-
-    {
-        name: "Site header",
-        initialize: renderSiteHeader,
-        requiresData: false
-    },
-
-    {
-        name: "Site footer",
-        initialize: renderSiteFooter,
-        requiresData: false
-    },
 
     {
         name: "Site header",
@@ -108,12 +99,6 @@ const modules = [
     {
         name: "Navigation",
         initialize: initNavigation,
-        requiresData: false
-    },
-
-    {
-        name: "Footer",
-        initialize: initFooter,
         requiresData: false
     },
 
@@ -154,18 +139,13 @@ const modules = [
     },
 
     {
-        name: "Professional pages",
-        initialize: initProfessionalPages,
-        requiresData: false
-    },
-
-    {
         name: "Animations",
         initialize: initAnimations,
         requiresData: false
     }
 
 ];
+
 
 /* ==========================================
    ENVIRONMENT DETECTION
